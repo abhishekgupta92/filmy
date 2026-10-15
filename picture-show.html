@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Savi's Picture Show</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Baloo+2:wght@500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rani:#B8155E; --rani-deep:#7A0B3E; --marigold:#FFB627; --saffron:#FF7A1A;
+  --peacock:#0A7B83; --chalk:#FFF6E8; --ink:#3A0620; --card:#FFF6E8;
+  --bg: radial-gradient(120% 80% at 50% 0%, #D42A74 0%, var(--rani) 45%, var(--rani-deep) 100%);
+  --text-on-bg:#FFF6E8;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --rani-deep:#4A0626; --card:#2B0618; --chalk:#FFF6E8; --ink:#FFE9D2;
+    --bg: radial-gradient(120% 80% at 50% 0%, #8E1550 0%, #5E0A33 50%, #2A0316 100%);
+  }
+}
+:root[data-theme="dark"]{
+  --rani-deep:#4A0626; --card:#2B0618; --ink:#FFE9D2;
+  --bg: radial-gradient(120% 80% at 50% 0%, #8E1550 0%, #5E0A33 50%, #2A0316 100%);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;min-height:100%;background:#7A0B3E;background-image:var(--bg);background-attachment:fixed;
+  color:var(--text-on-bg);font-family:"Baloo 2",system-ui,-apple-system,"Segoe UI",sans-serif;
+  display:flex;flex-direction:column;align-items:center;overflow-x:hidden;
+}
+/* bunting */
+.bunting{width:100%;height:46px;display:flex;justify-content:center;overflow:hidden;pointer-events:none}
+.bunting span{width:34px;height:40px;margin:0 3px;clip-path:polygon(0 0,100% 0,50% 100%);flex:none}
+.bunting span:nth-child(4n+1){background:var(--marigold)}
+.bunting span:nth-child(4n+2){background:var(--peacock)}
+.bunting span:nth-child(4n+3){background:var(--chalk)}
+.bunting span:nth-child(4n+4){background:var(--saffron)}
+
+header{text-align:center;padding:8px 20px 0;max-width:720px}
+h1{
+  font-family:"Yatra One","Baloo 2",Georgia,serif;font-weight:400;margin:0;
+  font-size:clamp(2.2rem,7vw,4rem);line-height:1.05;color:var(--marigold);
+  text-shadow:0 3px 0 var(--rani-deep),0 6px 18px rgba(0,0,0,.25);
+}
+.turns{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px;font-size:1.25rem;font-weight:600}
+.candle{position:relative;font-family:"Yatra One",Georgia,serif;font-size:3.2rem;line-height:1;color:var(--chalk);
+  width:46px;text-align:center}
+.candle::before{content:"";position:absolute;left:50%;top:-14px;width:12px;height:18px;margin-left:-6px;
+  background:radial-gradient(circle at 50% 70%,#FFF3B0 0%,var(--marigold) 45%,var(--saffron) 80%);
+  border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:flicker 1.4s infinite alternate}
+@keyframes flicker{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.12) rotate(4deg)}}
+
+main{width:100%;max-width:640px;padding:18px 16px 28px;display:flex;flex-direction:column;align-items:center;gap:18px}
+
+/* marquee */
+.marquee{
+  position:relative;width:100%;border-radius:28px;padding:22px;
+  background:var(--marigold);
+  box-shadow:0 18px 40px rgba(40,0,20,.45), inset 0 0 0 6px #E89A0C;
+}
+.bulbs{position:absolute;inset:7px;border-radius:22px;pointer-events:none;
+  background:
+   radial-gradient(circle,#FFFBE6 0 4px,transparent 5px) 0 0/26px 26px repeat-x,
+   radial-gradient(circle,#FFFBE6 0 4px,transparent 5px) 13px 100%/26px 26px repeat-x;
+  animation:chase 1.2s steps(2) infinite}
+@keyframes chase{50%{filter:brightness(.7)}}
+.screen{
+  position:relative;background:var(--card);color:var(--ink);border-radius:18px;
+  min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:28px 18px;text-align:center;overflow:hidden
+}
+.count{position:absolute;top:12px;left:16px;font-weight:600;font-size:.95rem;opacity:.7}
+.decade{position:absolute;top:12px;right:16px;font-weight:600;font-size:.95rem;color:var(--peacock);
+  opacity:0;transition:opacity .3s}
+.decade.on{opacity:1}
+.emojis{font-size:clamp(3.4rem,15vw,6rem);line-height:1.15;letter-spacing:.06em;
+  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.emojis.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.4) rotate(-6deg);opacity:0}100%{transform:none;opacity:1}}
+.title{margin-top:14px;min-height:3.2rem;font-family:"Yatra One",Georgia,serif;
+  font-size:clamp(1.6rem,6vw,2.4rem);color:var(--rani);line-height:1.15}
+:root[data-theme="dark"] .title{color:var(--marigold)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .title{color:var(--marigold)}}
+.title .q{color:var(--ink);opacity:.35;font-family:"Baloo 2",sans-serif;font-weight:600;font-size:1.15rem}
+.title.show{animation:rise .45s ease-out}
+@keyframes rise{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+
+/* controls */
+.controls{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;width:100%}
+button{
+  font:inherit;font-weight:800;font-size:1.1rem;border:0;cursor:pointer;border-radius:999px;
+  padding:12px 22px;min-height:48px;transition:transform .12s;
+}
+button:active{transform:scale(.95)}
+button:focus-visible{outline:4px solid var(--chalk);outline-offset:3px}
+.primary{background:var(--marigold);color:var(--ink);box-shadow:0 5px 0 #C27C00;font-size:1.25rem;padding:14px 30px}
+:root[data-theme="dark"] .primary,
+:root:not([data-theme="light"]) .primary{color:#3A0620}
+.secondary{background:var(--peacock);color:var(--chalk);box-shadow:0 5px 0 #065459}
+.ghost{background:transparent;color:var(--chalk);border:2px solid rgba(255,246,232,.55)}
+.small-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.small-row button{font-size:.95rem;padding:8px 16px;min-height:40px}
+.tip{font-size:.95rem;opacity:.8;text-align:center;max-width:46ch;margin:0}
+
+/* finale */
+.finale .emojis{font-size:clamp(4rem,18vw,7rem)}
+.finale .title{color:var(--rani)}
+.wish{margin-top:6px;font-weight:600;font-size:1.1rem}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:10;width:100%;height:100%}
+footer{padding:4px 16px 20px;font-size:.9rem;opacity:.7;text-align:center}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+<script src="theme.js"></script>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="bunting" aria-hidden="true" id="bunting"></div>
+
+<header>
+  <h1>Happy Birthday Savi!</h1>
+  <div class="turns"><span>Savi turns</span><span class="candle" aria-label="one">1</span><span>🎂</span></div>
+</header>
+
+<main>
+  <div class="marquee">
+    <div class="bulbs" aria-hidden="true"></div>
+    <div class="screen" id="screen" aria-live="polite">
+      <div class="count" id="count"></div>
+      <div class="decade" id="decade"></div>
+      <div class="emojis" id="emojis"></div>
+      <div class="title" id="title"></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="secondary" id="hintBtn">Hint</button>
+    <button class="primary" id="revealBtn">Show the film</button>
+    <button class="secondary" id="nextBtn">Next film</button>
+  </div>
+  <div class="small-row">
+    <button class="ghost" id="backBtn">Back</button>
+    <button class="ghost" id="shuffleBtn">Shuffle</button>
+    <button class="ghost" id="finaleBtn">Savi's film</button>
+  </div>
+  <p class="tip">Everyone shouts their guess. Whoever gets it first puts a sticker on Savi's birthday board.</p>
+</main>
+<footer>Space shows the film, arrow keys move between films, H gives a hint.</footer>
+
+<script>
+const FILMS = [
+["🔥🏍️👬","Sholay","1970s"],
+["❤️👰🚂","Dilwale Dulhania Le Jayenge","1990s"],
+["👟💒🐶","Hum Aapke Hain Koun..!","1990s"],
+["😊😢👨‍👩‍👦","Kabhi Khushi Kabhie Gham","2000s"],
+["💓💓🏀","Kuch Kuch Hota Hai","1990s"],
+["🫥⌚🇮🇳","Mr. India","1980s"],
+["👽☀️🧒","Koi... Mil Gaya","2000s"],
+["⭐🌍👦","Taare Zameen Par","2000s"],
+["🏏🌧️🇬🇧","Lagaan","2000s"],
+["3️⃣🤪🎓","3 Idiots","2000s"],
+["🏑👩‍👩‍👧‍👧🇮🇳","Chak De! India","2000s"],
+["🩺🤗😎","Munna Bhai M.B.B.S.","2000s"],
+["👴👓🌹","Lage Raho Munna Bhai","2000s"],
+["🤼‍♀️👨‍👧‍👧🥇","Dangal","2010s"],
+["👽📻🙏","PK","2010s"],
+["🐒👧🇵🇰","Bajrangi Bhaijaan","2010s"],
+["🕉️☮️🕉️","Om Shanti Om","2000s"],
+["🚂💁‍♀️❤️","Jab We Met","2000s"],
+["🗽❤️‍🩹😊","Kal Ho Naa Ho","2000s"],
+["🍾💔🪔","Devdas","2000s"],
+["👑💍🕌","Jodhaa Akbar","2000s"],
+["🧠❌📸","Ghajini","2000s"],
+["🙏👓💑","Rab Ne Bana Di Jodi","2000s"],
+["🚗🇪🇸🍅","Zindagi Na Milegi Dobara","2010s"],
+["👑👰✈️","Queen","2010s"],
+["🍬🤐🚲","Barfi!","2010s"],
+["🇬🇧🗣️👩","English Vinglish","2010s"],
+["🏍️💨💥","Dhoom","2000s"],
+["🦸‍♂️🎭🇮🇳","Krrish","2000s"],
+["🎨🟡🇮🇳","Rang De Basanti","2000s"],
+["🇮🇳🏡💡","Swades","2000s"],
+["🙋‍♂️🪖🏫","Main Hoon Na","2000s"],
+["🇮🇳❤️🇵🇰","Veer-Zaara","2000s"],
+["👫💸🕌","Bunty Aur Babli","2000s"],
+["🚰💪🇵🇰","Gadar: Ek Prem Katha","2000s"],
+["🪖🏜️🔫","Border","1990s"],
+["🎲🏆😈","Baazigar","1990s"],
+["😱📞🌹","Darr","1990s"],
+["👬🔄🐎","Karan Arjun","1990s"],
+["❤️🤪💃","Dil To Pagal Hai","1990s"],
+["❤️🧔🏖️","Dil Chahta Hai","2000s"],
+["❤️🚂🎶","Dil Se..","1990s"],
+["🗣️❤️🏝️","Kaho Naa... Pyaar Hai","2000s"],
+["🕊️💌❤️","Maine Pyar Kiya","1980s"],
+["👨‍👩‍👧‍👦🤝🏡","Hum Saath Saath Hain","1990s"],
+["🎻🌹🏫","Mohabbatein","2000s"],
+["💣🏍️❤️","Jab Tak Hai Jaan","2010s"],
+["🏔️🎒💃","Yeh Jawaani Hai Deewani","2010s"],
+["🚂🌴🗣️","Chennai Express","2010s"],
+["🕶️🍃🔫","Don","1970s"],
+["🧱👮👩","Deewaar","1970s"],
+["⛓️👮😠","Zanjeer","1970s"],
+["🕉️☪️✝️","Amar Akbar Anthony","1970s"],
+["👑💃⛓️","Mughal-e-Azam","1960s"],
+["👩‍🌾🐂🇮🇳","Mother India","1950s"],
+["🤫🤫🚗","Chupke Chupke","1970s"],
+["🍇👬👬","Angoor","1980s"],
+["👯‍♀️🔁😲","Seeta Aur Geeta","1970s"],
+["🤡🎪💔","Mera Naam Joker","1970s"],
+["🎩☂️ 420","Shree 420","1950s"],
+["👵💄 420","Chachi 420","1990s"],
+["📞💰😂","Hera Pheri","2000s"],
+["👬👸💰","Andaz Apna Apna","1990s"],
+["🚲🏆👑","Jo Jeeta Wohi Sikandar","1990s"],
+["🤴🇮🇳🚕","Raja Hindustani","1990s"],
+["❤️🎁🇮🇹","Hum Dil De Chuke Sanam","1990s"],
+["🌈💃🎬","Rangeela","1990s"],
+["⬛🧑‍🦯👨‍🏫","Black","2000s"],
+["🤰🔎🏙️","Kahaani","2010s"],
+["🎉👵🤰","Badhaai Ho","2010s"],
+["🕶️🎹🐇","Andhadhun","2010s"],
+["🍱👦🏫","Stanley Ka Dabba","2010s"],
+["👻👦🏚️","Bhoothnath","2000s"],
+["🌀👻💃","Bhool Bhulaiyaa","2000s"],
+["🐅🕵️‍♂️🔫","Ek Tha Tiger","2010s"],
+["👮😎🕶️","Dabangg","2010s"],
+["👮🦁🔥","Singham","2010s"],
+["👑🔥🏰","Padmaavat","2010s"],
+["🎤🧢🏘️","Gully Boy","2010s"],
+["🥊👩🇮🇳","Mary Kom","2010s"],
+["🏃‍♂️🏃‍♂️🏅","Bhaag Milkha Bhaag","2010s"],
+["🏏7️⃣🚁","M.S. Dhoni: The Untold Story","2010s"],
+["🚽❤️📖","Toilet: Ek Prem Katha","2010s"],
+["⚔️👑💃","Bajirao Mastani","2010s"],
+["2️⃣🗺️💑","2 States","2010s"],
+["🎓🏆📅","Student of the Year","2010s"],
+["🎸⭐😢","Rockstar","2010s"],
+["🦵💥😎","Kick","2010s"],
+["🪖🚁💥","Uri: The Surgical Strike","2010s"],
+["🎮🦸‍♂️🤖","Ra.One","2010s"],
+["⏰📷🏙️","Wake Up Sid","2000s"]
+];
+
+const $ = id => document.getElementById(id);
+let order = [], pos = 0, revealed = false, inFinale = false;
+
+// bunting
+(function(){const b=$("bunting");const n=Math.ceil(window.innerWidth/40)+4;for(let i=0;i<n;i++)b.appendChild(document.createElement("span"));})();
+
+function shuffle(){
+  order = FILMS.map((_,i)=>i);
+  for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+  pos = 0; render();
+}
+
+function render(){
+  inFinale = false; revealed = false;
+  $("screen").classList.remove("finale");
+  const f = FILMS[order[pos]];
+  $("count").textContent = `Film ${pos+1} of ${order.length}`;
+  $("decade").textContent = `From the ${f[2]}`;
+  $("decade").classList.remove("on");
+  const e = $("emojis"); e.textContent = f[0];
+  e.classList.remove("pop"); void e.offsetWidth; e.classList.add("pop");
+  $("title").innerHTML = '<span class="q">Which film is this?</span>';
+  $("title").classList.remove("show");
+  $("revealBtn").textContent = "Show the film";
+  $("hintBtn").disabled = false;
+}
+
+function reveal(){
+  if(inFinale) return;
+  if(revealed){ next(); return; }
+  revealed = true;
+  const t = $("title"); t.textContent = FILMS[order[pos]][1];
+  t.classList.remove("show"); void t.offsetWidth; t.classList.add("show");
+  $("decade").classList.add("on");
+  $("revealBtn").textContent = "Next film";
+  burst(90);
+}
+
+function next(){
+  if(inFinale){ return; }
+  if(pos < order.length-1){ pos++; render(); } else { finale(); }
+}
+function back(){
+  if(inFinale){ render(); return; }
+  if(pos>0){ pos--; render(); }
+}
+
+function finale(){
+  inFinale = true;
+  $("screen").classList.add("finale");
+  $("count").textContent = "The grand finale";
+  $("decade").classList.remove("on");
+  const e = $("emojis"); e.textContent = "👶1️⃣🎂";
+  e.classList.remove("pop"); void e.offsetWidth; e.classList.add("pop");
+  const t = $("title");
+  t.innerHTML = 'Savi: The First Year<div class="wish">Now showing, with cake. Happy 1st birthday, Savi!</div>';
+  t.classList.remove("show"); void t.offsetWidth; t.classList.add("show");
+  $("hintBtn").disabled = true;
+  $("revealBtn").textContent = "More confetti!";
+  burst(260);
+}
+
+$("revealBtn").onclick = () => inFinale ? burst(200) : reveal();
+$("nextBtn").onclick = next;
+$("backBtn").onclick = back;
+$("hintBtn").onclick = () => $("decade").classList.add("on");
+$("shuffleBtn").onclick = shuffle;
+$("finaleBtn").onclick = finale;
+document.addEventListener("keydown", ev => {
+  if(ev.target.tagName==="BUTTON" && (ev.key===" "||ev.key==="Enter")) return;
+  if(ev.key===" "||ev.key==="Enter"){ ev.preventDefault(); inFinale?burst(200):reveal(); }
+  else if(ev.key==="ArrowRight") next();
+  else if(ev.key==="ArrowLeft") back();
+  else if(ev.key.toLowerCase()==="h") $("decade").classList.add("on");
+});
+
+// confetti
+const cv = $("confetti"), cx = cv.getContext("2d");
+let parts = [], running = false;
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const COLORS = ["#FFB627","#FF7A1A","#0A7B83","#FFF6E8","#E8337F","#7BD3A8"];
+function size(){ cv.width = innerWidth*devicePixelRatio; cv.height = innerHeight*devicePixelRatio; }
+addEventListener("resize", size); size();
+function burst(n){
+  if(reduce) return;
+  const d = devicePixelRatio;
+  for(let i=0;i<n;i++){
+    const fromLeft = i%2===0;
+    parts.push({
+      x:(fromLeft?0.1:0.9)*cv.width, y:cv.height*0.75,
+      vx:(fromLeft?1:-1)*(4+Math.random()*9)*d, vy:-(10+Math.random()*12)*d,
+      w:(6+Math.random()*6)*d, h:(10+Math.random()*8)*d,
+      r:Math.random()*6, vr:(Math.random()-.5)*.3,
+      c:COLORS[Math.floor(Math.random()*COLORS.length)], life:0
+    });
+  }
+  if(!running){ running = true; requestAnimationFrame(tick); }
+}
+function tick(){
+  const d = devicePixelRatio;
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts.forEach(p=>{
+    p.vy += .35*d; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life++;
+    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r);
+    cx.fillStyle = p.c; cx.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.life*.15)));
+    cx.restore();
+  });
+  parts = parts.filter(p=>p.y < cv.height+40*d && p.life < 400);
+  if(parts.length) requestAnimationFrame(tick); else { running = false; cx.clearRect(0,0,cv.width,cv.height); }
+}
+
+shuffle();
+</script>
+</body>
+</html>

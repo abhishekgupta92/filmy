@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Savi's Party: Sach ya Jhooth?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="theme.js"></script>
+<style>
+:root{
+  --bg:#E9F7EF; --ink:#173B2C; --muted:#4F7363; --card:#FFFFFF; --line:#BFE3CF;
+  --sach:#14A06A; --jhooth:#E0414F; --sun:#F7B731; --sach-ink:#fff;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#0E241B; --ink:#E9FFF4; --muted:#9CC9B2; --card:#163628; --line:#2A5A44; --sach:#2CC98A; --jhooth:#FF6070; }
+}
+:root[data-theme="dark"]{ --bg:#0E241B; --ink:#E9FFF4; --muted:#9CC9B2; --card:#163628; --line:#2A5A44; --sach:#2CC98A; --jhooth:#FF6070; }
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Baloo 2",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:18px;overflow-x:hidden;
+  background-image:radial-gradient(circle at 10px 10px,rgba(20,160,106,.12) 4px,transparent 5px),radial-gradient(circle at 50px 46px,rgba(247,183,49,.18) 5px,transparent 6px);background-size:80px 80px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50;width:100%;height:100%}
+.wrap{max-width:680px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-direction:column;gap:16px}
+header{text-align:center}
+h1{margin:0;font-weight:800;font-size:clamp(2rem,8vw,3.2rem);line-height:1}
+h1 .s{color:var(--sach)} h1 .j{color:var(--jhooth)}
+.sub{color:var(--muted)}
+.card{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:26px 22px;min-height:260px;display:flex;flex-direction:column;justify-content:center;gap:12px;position:relative}
+.count{position:absolute;top:10px;left:16px;font-size:.9rem;color:var(--muted);font-weight:700}
+.fact{font-size:clamp(1.35rem,4.8vw,1.9rem);font-weight:700;line-height:1.25;margin:0}
+.verdict{display:none;align-self:flex-start;font-weight:800;font-size:clamp(2rem,8vw,3rem);line-height:1;padding:.1em .5em;border-radius:14px;border:5px solid currentColor;transform:rotate(-5deg)}
+.verdict.on{display:inline-block;animation:thump .4s cubic-bezier(.2,1.6,.4,1)}
+.verdict.sach{color:var(--sach)} .verdict.jhooth{color:var(--jhooth)}
+@keyframes thump{from{transform:rotate(-12deg) scale(2);opacity:0}to{transform:rotate(-5deg) scale(1);opacity:1}}
+.why{display:none;color:var(--muted);font-size:1.05rem;line-height:1.4;margin:0}
+.why.on{display:block}
+.vote{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{font:800 1.15rem "Baloo 2",system-ui,sans-serif;border:0;border-radius:16px;padding:14px 18px;min-height:52px;cursor:pointer;transition:transform .1s}
+button:active{transform:scale(.96)}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.bs{background:var(--sach);color:var(--sach-ink);box-shadow:0 5px 0 #0B6B46}
+.bj{background:var(--jhooth);color:#fff;box-shadow:0 5px 0 #9A1F2A}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);font-size:1rem;min-height:44px}
+.score{text-align:center;color:var(--muted);font-weight:700}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<main class="wrap">
+  <header>
+    <h1><span class="s">Sach</span> ya <span class="j">Jhooth?</span></h1>
+    <div class="sub">Savi's first birthday: quirky Bollywood facts. Hands up for Sach or Jhooth, then reveal!</div>
+  </header>
+  <section class="card" aria-live="polite">
+    <div class="count" id="count"></div>
+    <p class="fact" id="fact"></p>
+    <div class="verdict" id="verdict"></div>
+    <p class="why" id="why"></p>
+  </section>
+  <div class="vote">
+    <button class="bs" id="bSach">👍 Sach</button>
+    <button class="bj" id="bJhooth">👎 Jhooth</button>
+  </div>
+  <div class="row">
+    <button class="ghost" id="reveal">Just reveal</button>
+    <button class="ghost" id="next">Next fact</button>
+  </div>
+  <div class="score" id="score"></div>
+</main>
+<script>
+const F = [
+[1,"The role of Gabbar Singh was first offered to Danny Denzongpa.","He had dates booked for Dharmatma, so Amjad Khan got the part and history was made."],
+[1,"Jai's lucky coin in Sholay had heads on both sides.","That's why Jai always 'won' the toss."],
+[0,"Sholay was a superhit from its very first weekend.","It opened slowly and some called it a flop. Word of mouth turned it into a legend."],
+[1,"All India Radio once rejected Amitabh Bachchan's voice.","The same baritone later narrated films and hosted KBC."],
+[1,"Amitabh Bachchan's parents first wanted to name him Inquilaab.","The poet Sumitranandan Pant suggested 'Amitabh' instead."],
+[1,"Dilip Kumar's real name was Muhammad Yusuf Khan.","He took a screen name early in his career."],
+[1,"Akshay Kumar's real name is Rajiv Hari Om Bhatia.","He was a martial arts teacher and chef in Bangkok before films."],
+[0,"Salman Khan's first film as lead hero was Hum Aapke Hain Koun..!","It was Maine Pyar Kiya in 1989."],
+[0,"Saif Ali Khan played Aman in Kuch Kuch Hota Hai.","Aman was Salman Khan, in a special appearance."],
+[1,"Hrithik Roshan has two thumbs on his right hand.","He was born with the extra thumb and chose to keep it."],
+[1,"DDLJ ran at Mumbai's Maratha Mandir for over 1,000 weeks.","The longest theatrical run in Indian cinema."],
+[0,"Shah Rukh Khan's first released film was Baazigar.","It was Deewana, in 1992."],
+[1,"Lagaan was nominated for the Oscar for Best Foreign Language Film.","Only the third Indian film to be nominated, after Mother India and Salaam Bombay!"],
+[1,"In India's first feature film, Raja Harishchandra (1913), the queen was played by a man.","Anna Salunke played Taramati because no woman would act in films then."],
+[0,"Raja Harishchandra was India's first film with sound.","It was silent. The first talkie was Alam Ara in 1931."],
+[1,"Mughal-e-Azam took about 16 years to make.","Shooting began in 1944, and it released in 1960."],
+[1,"Mera Naam Joker had two intervals.","It ran close to four hours."],
+[0,"In 3 Idiots, Rancho's real name is Ranchoddas Chanchad.","Rancho was a borrowed identity. His real name is Phunsukh Wangdu!"],
+[1,"Aamir Khan appeared as a child in Yaadon Ki Baaraat.","He sang part of the title song as a young boy."],
+[1,"Taare Zameen Par was Aamir Khan's first film as director.","He took over direction during production."],
+[0,"Main Hoon Na was directed by Karan Johar.","It was Farah Khan's first film as director."],
+[1,"Dil Chahta Hai was Farhan Akhtar's first film as director.","He was 27."],
+[1,"The dog in Hum Aapke Hain Koun..! is called Tuffy.","Tuffy delivers the letter that fixes everything."],
+[1,"Mother India was India's first submission to the Oscars, and it was nominated.","It lost by a single vote, as the story goes."],
+[0,"Mogambo in Mr. India was played by Pran.","It was Amrish Puri. 'Mogambo khush hua!'"],
+[1,"Rajinikanth worked as a bus conductor in Bengaluru before films.","He was famous for his style even while issuing tickets."],
+[1,"Ranveer Singh's family surname is Bhavnani.","He dropped it, saying the full name was too long for a star."],
+[0,"Madhubala's real name was Madhuri.","It was Mumtaz Jehan Dehlavi."],
+[1,"India makes more films every year than any other country.","Well over a thousand feature films a year, in dozens of languages."],
+[1,"Sholay's village Ramgarh was built near Bengaluru.","The rocky hills of Ramanagara were the set."],
+[0,"'Mere paas maa hai' was said by Amitabh Bachchan.","Amitabh asked the question. Shashi Kapoor had the famous reply."],
+[1,"Rishi Kapoor's first lead role was in Bobby (1973).","He had played young Raju in Mera Naam Joker before that."],
+[1,"Sridevi started acting as a child, when she was about four.","She worked in Tamil, Telugu, Malayalam, Kannada and Hindi films."],
+[0,"Dangal was a flop in China.","It became one of the biggest Indian hits ever in China."],
+[1,"Kishore Kumar acted in Padosan as well as singing in it.","He played the music teacher Vidyapati, who helps Bhola woo his neighbour."]
+];
+const $=id=>document.getElementById(id);
+let order=[],pos=0,shown=false,right=0,played=0;
+function shuffle(){order=F.map((_,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}pos=0;render();}
+function render(){const f=F[order[pos]];shown=false;$("count").textContent=`Fact ${pos+1} of ${order.length}`;$("fact").textContent=f[1];
+  const v=$("verdict");v.className="verdict";v.textContent=f[0]?"SACH ✓":"JHOOTH ✗";v.classList.add(f[0]?"sach":"jhooth");
+  $("why").textContent=f[2];$("why").classList.remove("on");}
+function reveal(guess){if(shown)return;shown=true;const f=F[order[pos]];$("verdict").classList.add("on");$("why").classList.add("on");
+  if(guess!==undefined){played++;if(+guess===f[0]){right++;burst(110);}else burst(15);$("score").textContent=`Host's score: ${right} of ${played}`;}else burst(60);}
+function next(){if(pos<order.length-1){pos++;render();}else shuffle();}
+$("bSach").onclick=()=>shown?next():reveal(1);$("bJhooth").onclick=()=>shown?next():reveal(0);
+$("reveal").onclick=()=>reveal();$("next").onclick=next;
+document.addEventListener("keydown",e=>{if(e.target.tagName==="BUTTON"&&(e.key===" "||e.key==="Enter"))return;
+  const k=e.key.toLowerCase();if(k==="s")reveal(1);else if(k==="j")reveal(0);else if(k===" "||k==="enter"){e.preventDefault();shown?next():reveal();}else if(k==="arrowright")next();});
+const cv=$("confetti"),cx=cv.getContext("2d");let bits=[],raf=null;const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;}addEventListener("resize",size);size();
+function burst(n){if(reduce)return;const d=devicePixelRatio,C=["#14A06A","#F7B731","#E0414F","#7BD3F7","#ffffff"];
+  for(let i=0;i<n;i++)bits.push({x:Math.random()*cv.width,y:-10,vx:(Math.random()-.5)*3*d,vy:(2+Math.random()*4)*d,s:(5+Math.random()*7)*d,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:C[i%C.length]});if(!raf)tick();}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);bits.forEach(b=>{b.x+=b.vx;b.y+=b.vy;b.vy+=.04*devicePixelRatio;b.r+=b.vr;cx.save();cx.translate(b.x,b.y);cx.rotate(b.r);cx.fillStyle=b.c;cx.fillRect(-b.s/2,-b.s/4,b.s,b.s/2);cx.restore();});
+  bits=bits.filter(b=>b.y<cv.height+40);raf=bits.length?requestAnimationFrame(tick):(cx.clearRect(0,0,cv.width,cv.height),null);}
+shuffle();
+</script>
+</body>
+</html>

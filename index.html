@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Filmy Games</title>
+<script src="theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bar:#FFF4F8; --ink:#4A1B3D; --muted:#8A5A78; --rani:#E2337F; --marigold:#EE9A1A; --line:#F5C9DA; --on-ink:#FFF8F2;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bar:#2A0F22; --ink:#FFF0F6; --muted:#D6B8E0; --rani:#FF5FA0; --marigold:#FFB12E; --line:#5A2A4A; --on-ink:#1A0A14; }
+}
+:root[data-theme="dark"]{ --bar:#2A0F22; --ink:#FFF0F6; --muted:#D6B8E0; --rani:#FF5FA0; --marigold:#FFB12E; --line:#5A2A4A; --on-ink:#1A0A14; }
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bar);color:var(--ink);font-family:"Baloo 2",system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;gap:14px;padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px;border-bottom:3px solid var(--marigold);flex:none}
+.brand{font-weight:800;font-size:1.15rem;line-height:1.05;white-space:nowrap}
+.brand span{color:var(--rani)}
+nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1;-webkit-overflow-scrolling:touch}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:1rem;border:2px solid var(--line);border-radius:999px;padding:6px 14px;white-space:nowrap}
+nav a[aria-current="page"]{background:var(--rani);border-color:var(--rani);color:var(--on-ink)}
+nav a:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
+iframe{flex:1;width:100%;border:0;display:block;background:var(--bar)}
+@media (max-width:640px){
+  header{flex-direction:column;align-items:stretch;gap:6px;padding-left:12px;padding-right:12px}
+  .brand{text-align:center}
+}
+.themer{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;flex-direction:column-reverse;align-items:flex-end;gap:8px}
+.themer button{width:52px;height:52px;border-radius:50%;border:3px solid var(--marigold);background:var(--bar);font-size:1.6rem;line-height:1;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.25);display:grid;place-items:center;padding:0}
+.themer button:focus-visible{outline:3px solid var(--rani);outline-offset:2px}
+.themer .opts{display:none;flex-direction:column;gap:8px}
+.themer.open .opts{display:flex}
+.themer .opts button{width:46px;height:46px;font-size:1.4rem;border-color:var(--line)}
+.themer .opts button[aria-pressed="true"]{border-color:var(--rani);transform:scale(1.08)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand" id="brand">Savi turns <span>1</span> 🎂</div>
+  <nav id="menu" aria-label="Games">
+    <a href="#picture-show" data-src="picture-show.html">🎬 Picture Show</a>
+    <a href="#kitna" data-src="kitna.html">🔢 Kitna?</a>
+    <a href="#movie-quiz" data-src="movie-quiz.html">📖 Ek Minute Ki Kahani</a>
+    <a href="#dialogue" data-src="dialogue.html">🗣️ Complete the Dialogue</a>
+    <a href="#kisne-bola" data-src="kisne-bola.html">🎭 Yeh Kisne Bola?</a>
+    <a href="#sach-jhooth" data-src="sach-jhooth.html">⚖️ Sach ya Jhooth</a>
+    <a href="#dumb-charades" data-src="dumb-charades.html">🤫 Dumb Charades</a>
+  </nav>
+</header>
+<iframe id="stage" title="Game" allow="autoplay"></iframe>
+<div class="themer" id="themer"><button id="themeBtn" aria-label="Choose a theme" aria-expanded="false" title="Theme">🎨</button><div class="opts" id="opts" role="group" aria-label="Themes"></div></div>
+<script>
+const links=[...document.querySelectorAll("#menu a")];
+const THEMES=window.FILMY_THEMES;
+let themeId="savi"; try{ themeId=localStorage.getItem("filmy-theme")||"savi"; }catch(e){}
+if(!THEMES[themeId]) themeId="savi";
+function applyTheme(){
+  const t=THEMES[themeId], r=document.documentElement.style;
+  if(themeId==="savi"){ r.removeProperty("--rani"); r.removeProperty("--marigold"); document.getElementById("brand").innerHTML='Savi turns <span>1</span> 🎂'; }
+  else { r.setProperty("--rani",t.accent); r.setProperty("--marigold",t.accent2); document.getElementById("brand").textContent=t.turns+" "+t.icon; }
+  document.getElementById("themeBtn").textContent=t.icon;
+  [...document.querySelectorAll("#opts button")].forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===themeId));
+}
+const opts=document.getElementById("opts"), themer=document.getElementById("themer"), tbtn=document.getElementById("themeBtn");
+Object.entries(THEMES).forEach(([id,t])=>{ const b=document.createElement("button"); b.dataset.id=id; b.textContent=t.icon; b.title=t.event; b.setAttribute("aria-label",t.event+" theme");
+  b.onclick=()=>{ themeId=id; try{localStorage.setItem("filmy-theme",id);}catch(e){} applyTheme(); themer.classList.remove("open"); tbtn.setAttribute("aria-expanded","false"); stage.removeAttribute("src"); go(); };
+  opts.appendChild(b); });
+tbtn.onclick=()=>{ const o=themer.classList.toggle("open"); tbtn.setAttribute("aria-expanded",o); };
+const stage=document.getElementById("stage");
+function go(){
+  const id=(location.hash||"").slice(1);
+  const a=links.find(l=>l.getAttribute("href")==="#"+id)||links[0];
+  links.forEach(l=>l.removeAttribute("aria-current"));
+  a.setAttribute("aria-current","page");
+  a.scrollIntoView({block:"nearest",inline:"nearest"});
+  const src=a.dataset.src+"?theme="+themeId;
+  if(stage.getAttribute("src")!==src) stage.setAttribute("src",src);
+  document.title=a.textContent.replace(/^\S+\s/,"")+" · Filmy Games";
+}
+stage.addEventListener("load",()=>{ try{ stage.contentWindow.focus(); }catch(e){} });
+addEventListener("hashchange",go);
+applyTheme();
+go();
+</script>
+</body>
+</html>

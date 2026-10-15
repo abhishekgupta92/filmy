@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Savi Turns One: Kitna? Numbers Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#BFE3F5;
+  --sky-deep:#8CCBEA;
+  --berry:#C2185B;
+  --sun:#F6C343;
+  --mint:#9ED9C3;
+  --ink:#1F2A5A;
+  --paper:#FFFFFF;
+  --muted:#5A6690;
+  --stub:#FDE7EF;
+  --bg:var(--sky);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16204A; --paper:#24306A; --ink:#F3F5FF; --muted:#B9C2EA; --stub:#3A2550; --sky-deep:#2C3B7A;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16204A; --paper:#24306A; --ink:#F3F5FF; --muted:#B9C2EA; --stub:#3A2550; --sky-deep:#2C3B7A;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;min-height:100%;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Baloo 2","Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  display:flex;flex-direction:column;align-items:center;
+  overflow-x:hidden;
+}
+/* bunting */
+.bunting{width:100%;height:46px;display:flex;justify-content:center;gap:0;overflow:hidden;flex-shrink:0}
+.bunting span{
+  width:44px;height:44px;flex-shrink:0;
+  clip-path:polygon(0 0,100% 0,50% 100%);
+}
+.bunting span:nth-child(4n+1){background:var(--berry)}
+.bunting span:nth-child(4n+2){background:var(--sun)}
+.bunting span:nth-child(4n+3){background:var(--mint)}
+.bunting span:nth-child(4n+4){background:var(--paper)}
+
+header{text-align:center;padding:.4rem 1rem 0}
+header h1{margin:0;font-size:clamp(1.3rem,3.2vw,1.9rem);font-weight:800;line-height:1.1}
+header p{margin:.15rem 0 0;color:var(--muted);font-size:1rem}
+
+main{flex:1;width:100%;max-width:960px;padding:1rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem}
+
+/* ticket */
+.ticket{
+  position:relative;width:100%;
+  display:grid;grid-template-columns:minmax(120px,30%) 1fr;
+  background:var(--paper);
+  border-radius:22px;
+  box-shadow:0 10px 0 var(--sky-deep);
+  min-height:min(58vh,440px);
+}
+.stub{
+  background:var(--stub);
+  border-radius:22px 0 0 22px;
+  border-right:3px dashed var(--sky-deep);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:1rem .5rem;text-align:center;
+}
+.stub .year{
+  font-size:clamp(3rem,10vw,6.5rem);font-weight:800;line-height:.9;color:var(--berry);
+  writing-mode:vertical-rl;transform:rotate(180deg);
+}
+.stub .count{margin-top:.6rem;font-size:.95rem;color:var(--muted)}
+.face{position:relative;padding:clamp(1.2rem,4vw,2.5rem);display:flex;flex-direction:column;justify-content:center;gap:.6rem;overflow:hidden}
+.emoji{font-size:clamp(3rem,8vw,4.8rem);line-height:1}
+.question{font-size:clamp(1.6rem,4.6vw,2.8rem);font-weight:800;line-height:1.1;margin:0;max-width:22ch}
+.hint{color:var(--muted);font-size:clamp(1rem,2.2vw,1.25rem);margin:0;max-width:44ch;line-height:1.35}
+
+/* the stamp */
+.stamp{
+  align-self:flex-start;
+  margin-top:.4rem;
+  border:5px solid var(--berry);
+  color:var(--berry);
+  border-radius:14px;
+  padding:.1rem 1.1rem .2rem;
+  font-size:clamp(2.4rem,7vw,4.4rem);font-weight:800;line-height:1.1;
+  transform:rotate(-6deg) scale(1);
+  opacity:1;
+  background:color-mix(in srgb,var(--paper) 85%,var(--berry));
+}
+.stamp.hidden{opacity:0;transform:rotate(-6deg) scale(2.2);pointer-events:none}
+.stamp.landing{animation:thump .45s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes thump{from{opacity:0;transform:rotate(-14deg) scale(2.2)}to{opacity:1;transform:rotate(-6deg) scale(1)}}
+.note{font-size:clamp(1rem,2.2vw,1.2rem);line-height:1.4;max-width:46ch;margin:.2rem 0 0;opacity:1;transition:opacity .4s}
+.note.hidden{opacity:0}
+
+/* intro + finale */
+.ticket.wide{grid-template-columns:1fr}
+.ticket.wide .stub{display:none}
+.ticket.wide .face{align-items:center;text-align:center}
+.ticket.wide .question{max-width:20ch}
+.ticket.wide .hint{max-width:40ch}
+.ticket.wide .stamp{align-self:center}
+.rules{list-style:none;padding:0;margin:.4rem 0 0;display:flex;flex-direction:column;gap:.35rem;font-size:clamp(1rem,2.2vw,1.25rem)}
+
+/* controls */
+.controls{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center}
+button{
+  font-family:inherit;font-weight:700;font-size:1.2rem;
+  border:none;border-radius:999px;padding:.65rem 1.6rem;cursor:pointer;
+  background:var(--paper);color:var(--ink);
+  box-shadow:0 4px 0 var(--sky-deep);
+}
+button.primary{background:var(--berry);color:#fff;box-shadow:0 4px 0 #8A0F40;min-width:11rem}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--sky-deep)}
+button.primary:active{box-shadow:0 1px 0 #8A0F40}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:100%}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--paper);opacity:.7}
+.dots i.on{background:var(--berry);opacity:1}
+.dots i.done{background:var(--sun);opacity:1}
+
+.keys{color:var(--muted);font-size:.9rem;text-align:center;margin:0 0 .6rem}
+
+canvas#confetti{position:fixed;inset:0;pointer-events:none;width:100%;height:100%;z-index:10}
+
+@media (max-width:600px){
+  .ticket{grid-template-columns:1fr}
+  .stub{border-radius:22px 22px 0 0;border-right:none;border-bottom:3px dashed var(--sky-deep);flex-direction:row;gap:.8rem;padding:.6rem}
+  .stub .year{writing-mode:horizontal-tb;transform:none;font-size:3.2rem}
+  .stub .count{margin:0}
+  .keys{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  .stamp.landing{animation:none}
+  .note{transition:none}
+}
+</style>
+<script src="theme.js"></script>
+</head>
+<body>
+<div class="bunting" aria-hidden="true" id="bunting"></div>
+<header>
+  <h1>Savi turns one! 🎈</h1>
+  <p>Kitna? The quirky numbers quiz: filmy, desi and old prices, all mixed up</p>
+</header>
+
+<main>
+  <section class="ticket" id="ticket" aria-live="polite">
+    <div class="stub"><div class="year" id="year"></div><div class="count" id="count"></div></div>
+    <div class="face" id="face"></div>
+  </section>
+
+  <div class="controls">
+    <button id="back" aria-label="Previous card">Back</button>
+    <button id="main" class="primary">Start</button>
+  </div>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+</main>
+<p class="keys">Space to reveal or move on, arrow keys to go back and forth</p>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script>
+const pool = [
+  {cat:"cinema", year:1976, emoji:"🎬", q:"One cinema ticket to Sholay", hint:"Still running to packed halls a year after release.", a:"about ₹2", note:"Sholay played at Mumbai's Minerva theatre for five straight years. Black-market tickets went for double or more!"},
+  {cat:"cinema", year:2017, emoji:"🎥", q:"The budget of Baahubali 2", hint:"Kattappa ne Baahubali ko kyun maara?", a:"about ₹250 crore", note:"One of the most expensive Indian films ever made at the time, and it earned back many times over."},
+  {cat:"tvshow", year:2000, emoji:"📺", q:"The top prize on the very first Kaun Banega Crorepati", hint:"The clue is in the name!", a:"₹1 crore", note:"Amitabh Bachchan's 'lock kiya jaaye' became a household phrase overnight."},
+  {cat:"car", year:1983, emoji:"🚗", q:"A brand-new Maruti 800", hint:"The car that put India's middle class on wheels.", a:"₹47,500", note:"The very first owner, Harpal Singh, got his keys from PM Indira Gandhi on 14 December 1983."},
+  {cat:"car", year:2009, emoji:"🚙", q:"A Tata Nano", hint:"Called 'the people's car'.", a:"₹1 lakh", note:"Ratan Tata's dream of a car for families riding four to a scooter."},
+  {cat:"tvset", year:1982, emoji:"📺", q:"A made-in-India colour TV", hint:"Colour TV arrived just in time for the Delhi Asian Games.", a:"about ₹8,000", note:"Imported colour TVs cost about ₹15,000, and people still queued up to buy them."},
+  {cat:"cement", year:1982, emoji:"🧱", q:"One bag of cement at the official government price", hint:"Building a house meant knowing the right people.", a:"₹30", note:"On the black market, the same bag went for about ₹150!"},
+  {cat:"cricket", year:1983, emoji:"🏏", q:"What each World Cup-winning player got as a reward", hint:"Kapil's Devils, Lord's, 25 June 1983.", a:"₹1 lakh", note:"BCCI raised the money through a special Lata Mangeshkar concert."},
+  {cat:"cricket", year:2008, emoji:"🏏", q:"What MS Dhoni was bought for at the first IPL auction", hint:"The most expensive player of the very first IPL.", a:"about ₹6 crore", note:"That was US$1.5 million."},
+  {cat:"cricket", year:2024, emoji:"🏏", q:"What Rishabh Pant was bought for at the IPL auction", hint:"The most expensive player in IPL history.", a:"₹27 crore", note:"Dhoni went for about ₹6 crore in 2008."},
+  {cat:"sport", year:2021, emoji:"🥇", q:"The Haryana government's cash award to Neeraj Chopra", hint:"India's first Olympic gold in athletics.", a:"₹6 crore", note:"Plus a government job and a plot of land. The whole country celebrated that javelin throw."},
+  {cat:"space", year:2013, emoji:"🚀", q:"The total cost of Mangalyaan, India's Mars mission", hint:"Famously cheaper than a Hollywood space film.", a:"about ₹450 crore", note:"India reached Mars on its very first try, the first country ever to do so."},
+  {cat:"space", year:2023, emoji:"🌙", q:"The cost of Chandrayaan-3", hint:"India landed near the Moon's south pole!", a:"about ₹615 crore", note:"India became the first country to land near the lunar south pole."},
+  {cat:"monument", year:2018, emoji:"🗿", q:"The cost of building the Statue of Unity", hint:"The tallest statue in the world.", a:"about ₹3,000 crore", note:"Sardar Patel's statue stands 182 metres tall, almost twice the Statue of Liberty."},
+  {cat:"notes", year:1978, emoji:"💰", q:"The biggest currency note withdrawn in the 1978 demonetisation", hint:"India's first big note ban.", a:"₹10,000", note:"₹1,000 and ₹5,000 notes were withdrawn too. Very few people had ever seen one!"},
+  {cat:"telecom", year:1995, emoji:"📞", q:"One minute on a mobile phone call", hint:"India's very first mobile call happened this year.", a:"₹16.80", note:"That was the peak-hour rate, and incoming calls were charged too! The first call was from Jyoti Basu in Kolkata to Sukh Ram in Delhi."},
+  {cat:"telecom", year:1995, emoji:"💻", q:"A year of home internet from VSNL (text only, 250 hours)", hint:"The day it launched was 15 August 1995.", a:"₹5,000", note:"Speed: 9.6 kbps. A version that could show pictures cost about ₹15,000."},
+  {cat:"telecom", year:2003, emoji:"📱", q:"A Reliance mobile phone in the Monsoon Hungama offer", hint:"Suddenly everyone's watchman, dhobi and mausi had a mobile.", a:"₹501", note:"Mobile phones went from luxury to everyday almost overnight."},
+  {cat:"telecom", year:2008, emoji:"📱", q:"An iPhone 3G (8 GB) at its India launch", hint:"The first iPhone officially sold in India.", a:"₹31,000", note:"That was the year smartphones started showing up at Indian dinner tables."},
+  {cat:"telecom", year:2014, emoji:"📶", q:"1 GB of mobile data", hint:"People switched off data to save money.", a:"about ₹269", note:"Two years later, Jio arrived and changed everything."},
+  {cat:"telecom", year:2016, emoji:"📶", q:"1 GB of Jio 4G data in its launch offer", hint:"Careful, it's a trick!", a:"Free!", note:"Jio's welcome offer gave free data for months. India's data use shot through the roof."},
+  {cat:"milk", year:1989, emoji:"🥛", q:"1 litre of Mother Dairy toned milk in Delhi", hint:"The booth-milk every Delhi family remembers.", a:"₹5", note:"It had just gone up from ₹3.50, and it was discussed in Parliament!"},
+  {cat:"milk", year:2025, emoji:"🥛", q:"1 litre of Mother Dairy toned milk in Delhi", hint:"The milk in Savi's bottle!", a:"₹57", note:"In 1989, the same litre cost just ₹5."},
+  {cat:"petrol", year:1989, emoji:"⛽", q:"1 litre of petrol in Delhi", hint:"Scooters, Bajaj Chetaks and long queues at the pump.", a:"₹8.50", note:"Diesel was just ₹3.50 a litre."},
+  {cat:"petrol", year:2026, emoji:"⛽", q:"1 litre of petrol in Delhi, today", hint:"Check your last fuel bill if you are stuck!", a:"about ₹102", note:"Twelve times the 1989 price."},
+  {cat:"gold", year:1977, emoji:"💍", q:"10 grams of gold", hint:"The year many of our elders were getting married.", a:"₹486", note:"Today it's about 300 times that."},
+  {cat:"gold", year:2026, emoji:"💍", q:"10 grams of gold, today", hint:"Ask anyone who bought jewellery this Diwali!", a:"about ₹1,49,000", note:"In 1977 it was ₹486. Whoever bought gold for their wedding back then is smiling right now!"},
+  {cat:"dollar", year:1980, emoji:"💵", q:"1 US dollar in rupees", hint:"Careful, this one is a trick!", a:"₹7.86", note:"The rupee was at its strongest in the last 50 years."},
+  {cat:"dollar", year:1991, emoji:"💵", q:"1 US dollar in rupees", hint:"The year India opened up its economy.", a:"₹22.71", note:"In 1990 it was ₹17.49. The 1991 crisis changed everything."},
+  {cat:"sensex", year:1979, emoji:"📈", q:"The Sensex", hint:"Not rupees this time. How many points?", a:"100", note:"1978-79 is the base year, so the Sensex started at exactly 100."},
+  {cat:"sensex", year:2024, emoji:"📈", q:"The Sensex crosses a big milestone", hint:"It started at 100 in 1979.", a:"80,000", note:"It crossed 80,000 for the first time in July 2024. That's 800 times its starting value."},
+  {cat:"lpg", year:2026, emoji:"🔥", q:"A 14.2 kg LPG cylinder in Delhi, today", hint:"The cylinder in your kitchen right now.", a:"₹942", note:"It went up by ₹29 in June 2026."},
+  {cat:"onion", year:2019, emoji:"🧅", q:"1 kg of onions in Delhi in December", hint:"Onions made headlines again!", a:"about ₹100", note:"Some markets sold them for even more. Families made do with fewer onions in the sabzi."},
+  {cat:"train", year:2015, emoji:"🚉", q:"A railway platform ticket", hint:"Just to see someone off at the station.", a:"₹10", note:"It doubled from ₹5 that April."},
+  {cat:"filmy", year:1975, emoji:"🪙", q:"How many tails were on Jai's lucky coin in Sholay?", hint:"Jai always 'won' the toss…", a:"0", note:"Both sides were heads! Veeru only finds out after Jai is gone."},
+  {cat:"filmy", year:1975, emoji:"🐎", q:"Gabbar asks 'Kitne aadmi the?' How many were there?", hint:"Sardar, they were…", a:"2", note:"'Do, sardar.' Two men beat three of Gabbar's dacoits, and Gabbar was not pleased."},
+  {cat:"filmy", year:1994, emoji:"💒", q:"How many songs are in Hum Aapke Hain Koun..!?", hint:"More than a whole wedding sangeet!", a:"14", note:"Basically a wedding video with a plot, and families watched it again and again."},
+  {cat:"filmy", year:1995, emoji:"🎟️", q:"How many weeks did DDLJ run at Mumbai's Maratha Mandir?", hint:"Raj and Simran simply refused to leave.", a:"1,000+", note:"The longest run of any film in Indian cinema history, over 20 years at the same theatre."},
+  {cat:"filmy", year:1970, emoji:"🤡", q:"Mera Naam Joker was so long it had how many intervals?", hint:"One chai break was not enough.", a:"2", note:"The film ran close to four hours, so audiences got two intervals."},
+  {cat:"filmy", year:2001, emoji:"🏏", q:"How long is Lagaan, in minutes?", hint:"Longer than a T20 match!", a:"about 224", note:"Nearly 3 hours 45 minutes. It still got nominated for an Oscar."},
+  {cat:"filmy", year:1960, emoji:"👑", q:"How many years did Mughal-e-Azam take to make?", hint:"Started before Independence, released in 1960.", a:"about 16", note:"Work began in 1944. In 2004 it was re-released fully in colour."},
+  {cat:"filmy", year:1971, emoji:"🎬", q:"Rajesh Khanna's run of back-to-back solo hits, 1969 to 1971", hint:"He was called India's first superstar.", a:"15", note:"A record still talked about. Fans wrote him letters in blood!"},
+  {cat:"filmy", year:2000, emoji:"✋", q:"How many thumbs does Hrithik Roshan have on his right hand?", hint:"Careful, it's not the obvious answer.", a:"2", note:"He was born with an extra thumb and never had it removed."},
+  {cat:"filmy", year:1913, emoji:"🎞️", q:"The year India's first full-length feature film, Raja Harishchandra, released", hint:"Dadasaheb Phalke made it.", a:"1913", note:"The queen was played by a man, Anna Salunke, because no woman would act in films back then."},
+  {cat:"filmy", year:1931, emoji:"🔊", q:"The year Alam Ara released, India's first talkie", hint:"Movies finally learned to speak.", a:"1931", note:"Its song 'De De Khuda Ke Naam Par' was the first Hindi film song."},
+  {cat:"filmy", year:2009, emoji:"🎓", q:"How many idiots are actually in 3 Idiots?", hint:"Trick question? Count the main gang.", a:"3", note:"Rancho, Raju and Farhan. Bonus: Rancho's real name is Phunsukh Wangdu!"},
+  {cat:"filmy", year:2016, emoji:"🤼‍♀️", q:"Dangal's worldwide box office", hint:"It was a mega hit in China too.", a:"about ₹2,000 crore", note:"The highest-grossing Indian film worldwide for years."},
+  {cat:"filmy", year:1978, emoji:"🕶️", q:"Roughly how many films did Amitabh Bachchan play a character named Vijay in?", hint:"Deewaar, Zanjeer, Agneepath, Trishul…", a:"about 20", note:"Vijay became his lucky screen name."},
+  {cat:"desi", year:1950, emoji:"☸️", q:"How many spokes does the Ashoka Chakra on our flag have?", hint:"Count the hours in a day.", a:"24", note:"It sits in navy blue on the white band of the Tiranga."},
+  {cat:"desi", year:1972, emoji:"📮", q:"How many digits are in an Indian PIN code?", hint:"Count your own!", a:"6", note:"PIN codes were introduced on 15 August 1972."},
+  {cat:"desi", year:2024, emoji:"💵", q:"How many languages are printed in the language panel on a rupee note?", hint:"Turn the note over and count.", a:"15", note:"Plus Hindi and English on the front, so 17 languages in all."},
+  {cat:"desi", year:2026, emoji:"🗺️", q:"How many states does India have today?", hint:"Not counting union territories.", a:"28", note:"Plus 8 union territories."},
+  {cat:"desi", year:2026, emoji:"🕐", q:"How many time zones does India use?", hint:"Arunachal sees sunrise much earlier than Gujarat.", a:"1", note:"Everyone runs on IST, UTC+5:30, from Kutch to Kibithu."},
+  {cat:"cricket", year:1983, emoji:"🏏", q:"Kapil Dev's score against Zimbabwe at the 1983 World Cup, after India were 17 for 5", hint:"Not out, and nobody filmed it.", a:"175*", note:"The BBC was on strike that day, so there's no TV footage of one of India's greatest innings."},
+  {cat:"cricket", year:2012, emoji:"💯", q:"Sachin Tendulkar's international centuries", hint:"A very round number.", a:"100", note:"51 in Tests and 49 in ODIs."},
+  {cat:"filmy", year:1973, emoji:"👦", q:"How old was Aamir Khan in his first film appearance, Yaadon Ki Baaraat?", hint:"He sang in the title song as a kid.", a:"8", note:"He was a child actor long before Qayamat Se Qayamat Tak made him a star."},
+  {cat:"filmy", year:1994, emoji:"🐶", q:"In Hum Aapke Hain Koun..!, how many legs does the real hero have?", hint:"Woof!", a:"4", note:"Tuffy the dog delivers the letter that saves the day."},
+  {cat:"filmy", year:2007, emoji:"🏑", q:"How many minutes does Kabir Khan say his team has, in Chak De! India?", hint:"The length of a hockey match then.", a:"70", note:"'Sattar minute… sattar minute hai tumhare paas.'"}
+];
+
+function shuffleDeck(){
+  let a = pool.slice();
+  for (let t = 0; t < 500; t++){
+    a = pool.slice();
+    for (let k = a.length - 1; k > 0; k--){ const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; }
+    if (a.every((c, k) => k === 0 || c.cat !== a[k - 1].cat)) return a;
+  }
+  return a;
+}
+let cards = [{intro:true}, ...shuffleDeck(), {finale:true}];
+
+const $ = id => document.getElementById(id);
+let i = 0, revealed = false;
+const total = cards.length - 2; // question cards only
+
+// bunting
+(() => { const b = $("bunting"); for (let k = 0; k < 40; k++) b.appendChild(document.createElement("span")); })();
+
+// dots
+const dots = $("dots");
+cards.forEach(c => { if (!c.intro && !c.finale) dots.appendChild(document.createElement("i")); });
+
+function esc(s){return s.replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]))}
+
+function render(){
+  const c = cards[i];
+  const t = $("ticket"), face = $("face");
+  revealed = false;
+  t.classList.toggle("wide", !!(c.intro || c.finale));
+  if (c.intro){
+    face.innerHTML = `
+      <div class="emoji">🎂</div>
+      <h2 class="question">Kitna? Guess the number!</h2>
+      <p class="hint">Old prices, filmy numbers and quirky desi facts, in a different random order every game. Closest guess wins!</p>
+      <ul class="rules">
+        <li>👀 Read the card out loud</li>
+        <li>🗣️ Everyone shouts a guess</li>
+        <li>🎉 Closest guess gets the loudest cheer</li>
+      </ul>`;
+    $("main").textContent = "Start";
+  } else if (c.finale){
+    face.innerHTML = `
+      <div class="emoji">🎂</div>
+      <h2 class="question">Savi's first birthday, 2026</h2>
+      <p class="hint">Go on, take a guess.</p>
+      <div class="stamp hidden" id="stamp">Priceless</div>
+      <p class="note hidden" id="note">Thank you for being part of Savi's first year. Happy birthday, little one! 💛</p>`;
+    $("main").textContent = "Reveal";
+  } else {
+    $("year").textContent = c.year;
+    const n = cards.slice(1, i + 1).length;
+    $("count").textContent = `Card ${n} of ${total}`;
+    face.innerHTML = `
+      <div class="emoji">${c.emoji}</div>
+      <h2 class="question">${esc(c.q)}</h2>
+      <p class="hint" id="hint">${esc(c.hint)}</p>
+      <div class="stamp hidden" id="stamp">${esc(c.a)}</div>
+      <p class="note hidden" id="note">${esc(c.note)}</p>`;
+    $("main").textContent = "Reveal answer";
+  }
+  $("back").disabled = i === 0;
+  [...dots.children].forEach((d, k) => {
+    d.className = (k === i - 1) ? "on" : (k < i - 1 ? "done" : "");
+  });
+}
+
+function reveal(){
+  const s = $("stamp"), n = $("note");
+  if (!s) return;
+  revealed = true;
+  s.classList.remove("hidden"); s.classList.add("landing");
+  n.classList.remove("hidden");
+  const h = $("hint"); if (h) h.style.display = "none";
+  const last = i === cards.length - 1;
+  $("main").textContent = last ? "Play again" : "Next card";
+  burst(last ? 260 : 110);
+}
+
+function advance(){
+  const c = cards[i];
+  if (c.intro){ i++; render(); return; }
+  if (!revealed){ reveal(); return; }
+  if (i === cards.length - 1){ cards = [{intro:true}, ...shuffleDeck(), {finale:true}]; i = 0; render(); return; }
+  i++; render();
+}
+function back(){ if (i > 0){ i--; render(); } }
+
+$("main").addEventListener("click", advance);
+$("back").addEventListener("click", back);
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "BUTTON" && (e.key === " " || e.key === "Enter")) return;
+  if (e.key === " " || e.key === "Enter" || e.key === "ArrowRight"){ e.preventDefault(); advance(); }
+  if (e.key === "ArrowLeft"){ e.preventDefault(); back(); }
+});
+
+// confetti
+const cv = $("confetti"), ctx = cv.getContext("2d");
+let bits = [], raf = null;
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function size(){ cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; }
+addEventListener("resize", size); size();
+function burst(count){
+  if (reduce) return;
+  const colors = ["#C2185B","#F6C343","#9ED9C3","#8CCBEA","#FFFFFF"];
+  const W = cv.width, H = cv.height;
+  for (let k = 0; k < count; k++){
+    bits.push({
+      x: W / 2 + (Math.random() - .5) * W * .3,
+      y: H * .45,
+      vx: (Math.random() - .5) * 18 * devicePixelRatio,
+      vy: (-Math.random() * 16 - 6) * devicePixelRatio,
+      r: (Math.random() * 6 + 4) * devicePixelRatio,
+      c: colors[k % colors.length],
+      a: Math.random() * Math.PI,
+      va: (Math.random() - .5) * .3,
+      life: 0
+    });
+  }
+  if (!raf) tick();
+}
+function tick(){
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  bits.forEach(b => {
+    b.vy += .45 * devicePixelRatio; b.vx *= .985;
+    b.x += b.vx; b.y += b.vy; b.a += b.va; b.life++;
+    ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.a);
+    ctx.fillStyle = b.c; ctx.fillRect(-b.r / 2, -b.r / 4, b.r, b.r / 2);
+    ctx.restore();
+  });
+  bits = bits.filter(b => b.y < cv.height + 40 && b.life < 400);
+  raf = bits.length ? requestAnimationFrame(tick) : (ctx.clearRect(0,0,cv.width,cv.height), null);
+}
+
+render();
+</script>
+</body>
+</html>

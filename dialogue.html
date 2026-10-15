@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Savi's 1st Birthday: Complete the Dialogue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF4F8; --bg2:#FFE0EC; --ink:#4A1B3D; --muted:#8A5A78;
+  --marigold:#EE9A1A; --rani:#E2337F; --teal:#239C91; --card:#FFFFFF; --line:#F5C9DA;
+  --bulb:#FFC94A; --btn-ink:#FFF8F2;
+  --display:"Rozha One", "Georgia", "Times New Roman", serif;
+  --body:"Mukta", "Segoe UI", system-ui, -apple-system, sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E2F36; --bg2:#123C45; --ink:#FFF1D6; --muted:#B9CFC9;
+    --marigold:#FFB12E; --rani:#FF4FA8; --teal:#2ED3C1; --card:#16444E; --line:#2B6672;
+    --bulb:#FFD15C; --btn-ink:#1A0A14;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E2F36; --bg2:#123C45; --ink:#FFF1D6; --muted:#B9CFC9;
+  --marigold:#FFB12E; --rani:#FF4FA8; --teal:#2ED3C1; --card:#16444E; --line:#2B6672;
+  --bulb:#FFD15C; --btn-ink:#1A0A14;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  background:var(--bg);
+  background-image:radial-gradient(circle at 15% 0%, var(--bg2) 0, transparent 45%), radial-gradient(circle at 100% 100%, var(--bg2) 0, transparent 40%);
+  color:var(--ink); font-family:var(--body); font-size:18px; line-height:1.5; overflow-x:hidden;
+}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50;width:100%;height:100%}
+.wrap{max-width:900px;margin:0 auto;padding:16px 16px 48px}
+
+.marquee{position:relative;text-align:center;padding:22px 18px 18px;margin:6px 0 16px;border-radius:22px;background:var(--card);border:3px solid var(--marigold)}
+.marquee::before{
+  content:"";position:absolute;inset:7px;border-radius:16px;pointer-events:none;
+  background:
+    radial-gradient(circle, var(--bulb) 3.2px, transparent 4px) 0 0/22px 22px repeat-x,
+    radial-gradient(circle, var(--bulb) 3.2px, transparent 4px) 11px 100%/22px 22px repeat-x,
+    radial-gradient(circle, var(--bulb) 3.2px, transparent 4px) 0 11px/22px 22px repeat-y,
+    radial-gradient(circle, var(--bulb) 3.2px, transparent 4px) 100% 0/22px 22px repeat-y;
+  animation:blink 1.1s steps(2) infinite;
+}
+@keyframes blink{50%{filter:brightness(.55) saturate(.6)}}
+.marquee h1{font-family:var(--display);font-weight:400;margin:0;line-height:1.02;font-size:clamp(2rem,7vw,3.8rem);color:var(--rani);text-shadow:3px 3px 0 var(--marigold)}
+.marquee .sub{font-family:var(--display);font-size:clamp(1rem,3.2vw,1.4rem);color:var(--teal);margin-top:4px}
+
+#sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#sky span{position:absolute;bottom:-80px;font-size:2.4rem;animation:rise linear infinite;opacity:.55}
+@keyframes rise{to{transform:translateY(-120vh) translateX(30px) rotate(8deg)}}
+.wrap{position:relative;z-index:1}
+.bunting{display:flex;justify-content:center;gap:4px;margin:0 auto 10px;overflow:hidden;max-width:100%}
+.bunting span{flex:0 0 24px;height:22px;clip-path:polygon(0 0,100% 0,50% 100%)}
+.bunting span:nth-child(4n+1){background:var(--rani)}.bunting span:nth-child(4n+2){background:var(--marigold)}
+.bunting span:nth-child(4n+3){background:var(--teal)}.bunting span:nth-child(4n){background:#8FB8FF}
+.one{font-family:var(--display);font-size:clamp(4.5rem,15vw,7.5rem);line-height:.9;color:var(--marigold);text-shadow:4px 4px 0 var(--rani);display:inline-block}
+.flame{display:block;font-size:2rem;line-height:1;animation:flicker 1.2s ease-in-out infinite alternate}
+@keyframes flicker{to{transform:scale(1.15) rotate(-6deg)}}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:12px}
+.bar .lbl{font-weight:800;font-size:.95rem;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 .95rem var(--body);color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--btn-ink)}
+.chip[data-partial="true"]{border-color:var(--teal);border-style:dashed}
+.chip small{font-weight:400;opacity:.8}
+
+details.panel{background:var(--card);border:2px solid var(--line);border-radius:16px;margin-bottom:12px}
+details.panel summary{cursor:pointer;padding:10px 16px;font-weight:800;list-style:none}
+details.panel summary::-webkit-details-marker{display:none}
+details.panel summary::after{content:" ▾";color:var(--muted)}
+details.panel[open] summary::after{content:" ▴"}
+.panel-body{padding:0 16px 16px}
+.era-group{margin-bottom:14px}
+.era-group h3{font-family:var(--display);font-weight:400;font-size:1.2rem;margin:6px 0 8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.era-group h3 button{font:600 .8rem var(--body);background:transparent;border:1.5px solid var(--line);color:var(--muted);border-radius:999px;padding:2px 10px;cursor:pointer}
+.films{display:flex;flex-wrap:wrap;gap:6px}
+.films .chip{font-size:.85rem;padding:4px 12px}
+.pool{color:var(--muted);font-size:.9rem;margin:0 0 10px}
+
+.form{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.form .full{grid-column:1/-1}
+.form input,.form select{font:1rem var(--body);padding:9px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%;min-width:0}
+.mine{list-style:none;padding:0;margin:12px 0 0}
+.mine li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:.95rem}
+.mine button{border:0;background:transparent;color:var(--rani);font-weight:600;cursor:pointer}
+@media (max-width:560px){.form{grid-template-columns:1fr}}
+
+.btn{font:800 1.05rem var(--body);border:0;border-radius:14px;padding:12px 22px;cursor:pointer;background:var(--rani);color:var(--btn-ink);box-shadow:0 4px 0 var(--marigold);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--marigold)}
+.btn.alt{background:var(--teal);box-shadow:0 4px 0 var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:3px}
+
+.reel{background:var(--card);border:3px solid var(--ink);border-radius:24px;padding:26px 22px 24px;text-align:center;min-height:330px;display:flex;flex-direction:column;justify-content:center}
+.era-tag{align-self:center;font-size:.85rem;font-weight:600;color:var(--teal);border:2px solid var(--teal);border-radius:999px;padding:2px 12px;margin-bottom:14px}
+.prompt{font-family:var(--display);font-size:clamp(1.8rem,6.2vw,3.2rem);line-height:1.15;margin:0}
+.answer{font-family:var(--display);font-size:clamp(1.5rem,5.2vw,2.6rem);line-height:1.2;color:var(--rani);margin:16px 0 0}
+.film{margin-top:12px;font-weight:600;color:var(--teal)}
+.timer{height:10px;border-radius:999px;background:var(--line);margin:20px 0 0;overflow:hidden}
+.timer i{display:block;height:100%;width:100%;background:var(--marigold);transform-origin:left}
+.timeup{font-weight:800;color:var(--rani);margin-top:8px;min-height:1.5em}
+.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.count{color:var(--muted);font-size:.9rem;margin-top:12px}
+.kbd{color:var(--muted);font-size:.85rem;text-align:center;margin-top:12px}
+.empty{color:var(--rani);font-weight:600}
+
+.meme{position:fixed;left:50%;top:50%;z-index:60;transform:translate(-50%,-50%) scale(.6);opacity:0;background:var(--card);border:4px solid var(--rani);border-radius:24px;padding:22px 26px;text-align:center;max-width:min(90vw,420px);pointer-events:none;transition:transform .25s cubic-bezier(.2,1.6,.4,1),opacity .2s;box-shadow:8px 8px 0 var(--marigold)}
+.meme.show{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-2deg)}
+.meme .e{font-size:4rem;line-height:1}
+.meme .t{font-family:var(--display);font-size:1.6rem;line-height:1.15;margin-top:8px}
+.hidden{display:none !important}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:24px}
+@media (prefers-reduced-motion: reduce){.marquee::before,.flame{animation:none}#sky{display:none}.meme{transition:opacity .2s}}
+</style>
+<script src="theme.js"></script>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div id="sky" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="marquee">
+    <div class="bunting" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="one" aria-hidden="true"><span class="flame">🔥</span>1</div>
+    <h1>Happy 1st Birthday, Savi!</h1>
+    <div class="sub">Her first filmy party: complete the dialogue 👶🎬</div>
+  </header>
+
+  <div class="bar">
+    <span class="lbl">Eras</span>
+    <div class="chips" id="eraChips"></div>
+  </div>
+  <div class="bar">
+    <span class="lbl">Timer</span>
+    <div class="chips" id="timerChips"></div>
+    <button class="chip" id="famChip" aria-pressed="true">👶 Family-friendly lines only</button>
+  </div>
+
+  <details class="panel" id="moviePanel">
+    <summary>Choose movies</summary>
+    <div class="panel-body">
+      <p class="pool" id="poolInfo"></p>
+      <div id="filmGroups"></div>
+    </div>
+  </details>
+
+  <details class="panel">
+    <summary>Add your own dialogue</summary>
+    <div class="panel-body">
+      <div class="form">
+        <input id="fPrompt" class="full" placeholder="First half, e.g. Mere paas..." aria-label="First half of the dialogue">
+        <input id="fAnswer" class="full" placeholder="The rest, e.g. maa hai!" aria-label="Rest of the dialogue">
+        <input id="fFilm" placeholder="Movie name" aria-label="Movie name">
+        <select id="fEra" aria-label="Era"></select>
+      </div>
+      <div class="controls" style="justify-content:flex-start"><button class="btn alt" id="fAdd">Add to the reel</button></div>
+      <p class="empty" id="fErr" role="alert"></p>
+      <ul class="mine" id="mine"></ul>
+    </div>
+  </details>
+
+  <section class="reel" aria-live="polite">
+    <div id="intro">
+      <p class="prompt">Savi is one! 🎂🎈</p>
+      <p class="count">She's too little to play, so the grown-ups perform for her. The host reads the first half aloud, and whoever finishes it first gets the loudest cheer.</p>
+      <div class="controls"><button class="btn" id="startBtn">Start Savi's party 🎉</button></div>
+    </div>
+    <div id="card" class="hidden">
+      <div class="era-tag" id="eraTag"></div>
+      <p class="prompt" id="prompt"></p>
+      <p class="answer hidden" id="answer"></p>
+      <div class="film hidden" id="film"></div>
+      <div class="timer hidden" id="timerBar"><i id="timerFill"></i></div>
+      <div class="timeup" id="timeup"></div>
+      <div class="controls">
+        <button class="btn ghost" id="hintBtn">Show movie hint</button>
+        <button class="btn" id="revealBtn">Reveal dialogue</button>
+        <button class="btn alt" id="nextBtn">Next dialogue</button>
+      </div>
+      <div class="count" id="count"></div>
+    </div>
+  </section>
+  <p class="kbd">Shortcuts: H for hint, R to reveal, N or Space for next</p>
+  <footer>Made with love for Savi's first birthday 🎈👶</footer>
+</div>
+<div class="meme" id="meme"><div class="e" id="memeE"></div><div class="t" id="memeT"></div></div>
+
+<script>
+const ERAS = [
+  {id:"r", label:"Retro classics", sub:"60s to 80s"},
+  {id:"n", label:"90s dhamaka", sub:"90s"},
+  {id:"o", label:"2000s blockbusters", sub:"2000s"},
+  {id:"m", label:"Modern era", sub:"2010s to now"}
+];
+
+const RAW = `
+r|Deewaar|1975|Mere paas...|maa hai!
+r|Deewaar|1975|Main aaj bhi phenke hue...|paise nahi uthata.
+r|Deewaar|1975|Peter, tum log mujhe wahan dhoondh rahe the...|aur main tumhara yahan intezaar kar raha tha.
+r|Deewaar|1975|Jao pehle us aadmi ka sign lekar aao...|jisne mere haath pe yeh likh diya tha!
+r|Sholay|1975|Kitne aadmi...|the?
+r|Sholay|1975|Jo darr gaya...|samjho mar gaya!
+r|Sholay|1975|Yeh haath humko de de...|Thakur!
+r|Sholay|1975|Basanti, in kutton ke saamne...|mat naachna!
+r|Sholay|1975|Arre o Sambha, kitna inaam rakhe hai sarkar hum par?|Poore pachaas hazaar!
+r|Sholay|1975|Yahan se pachaas pachaas kos door gaon mein, jab baccha raat ko rota hai...|toh maa kehti hai beta so ja, nahi toh Gabbar aa jayega!
+r|Sholay|1975|Ab tera kya hoga...|Kaalia?
+r|Sholay|1975|Sardar, maine aapka namak khaya hai...|Ab goli kha!
+r|Sholay|1975|Hum angrezon ke zamaane ke...|jailer hain!
+r|Sholay|1975|Aadha idhar jao, aadha udhar jao...|baaki mere peeche aao!
+r|Sholay|1975|Itna sannata kyun...|hai bhai?
+r|Sholay|1975|Holi kab hai...|kab hai Holi?
+r|Sholay|1975|Chal Dhanno...|aaj teri Basanti ki izzat ka sawaal hai!
+r|Sholay|1975|Gabbar ke taap se tumhe ek hi aadmi bacha sakta hai...|khud Gabbar!
+r|Sholay|1975|Jab tak tere pair chalenge...|uski saans chalegi!
+r|Sholay|1975|Tumhara naam kya hai...|Basanti?
+r|Zanjeer|1973|Jab tak baithne ko na kaha jaaye...|sharafat se khade raho. Yeh police station hai, tumhare baap ka ghar nahi!
+r|Don|1978|Don ka intezaar toh gyarah mulkon ki police kar rahi hai, lekin Don ko pakadna mushkil hi nahi...|namumkin hai!
+r|Kaalia|1981|Hum jahan khade ho jaate hain...|line wahin se shuru hoti hai!
+r|Shahenshah|1988|Rishte mein toh hum tumhare baap lagte hain...|naam hai Shahenshah!
+r|Mr. India|1987|Mogambo...|khush hua!
+r|Mard|1985|Mard ko...|dard nahi hota!
+r|Anand|1971|Babumoshai, zindagi badi honi chahiye...|lambi nahi.
+r|Anand|1971|Zindagi aur maut upar waale ke haath hai, Jahanpanah...|use na aap badal sakte hain, na main.
+r|Anand|1971|Anand mara nahi...|Anand marte nahi.
+r|Amar Prem|1972|Pushpa...|I hate tears!
+r|Waqt|1965|Chinoy Seth, jinke apne ghar sheeshe ke hon...|woh doosron par patthar nahi phenka karte.
+r|Mughal-e-Azam|1960|Anarkali, Salim tujhe marne nahi dega...|aur hum tujhe jeene nahi denge!
+r|Pakeezah|1972|Aapke paon dekhe, bahut haseen hain. Inhein zameen par mat utariyega...|maile ho jayenge.
+r|Namak Halaal|1982|I can talk English, I can walk English...|I can laugh English, because English is a very funny language!
+r|Sharaabi|1984|Moonchhen hon toh Nathulal ji jaisi...|varna na hon!
+r|Kaalicharan|1976|Saara shehar mujhe...|Lion ke naam se jaanta hai!
+r|Muqaddar Ka Sikandar|1978|Zindagi ka agar sahi lutf uthana hai na...|toh maut se khelo!
+r|Bobby|1973|Prem naam hai mera...|Prem Chopra!
+r|Maine Pyar Kiya|1989|Dosti ka ek usool hai, madam...|no sorry, no thank you!
+r|Maine Pyar Kiya|1989|Ek ladka aur ek ladki...|kabhi dost nahi ho sakte!
+n|Dilwale Dulhania Le Jayenge|1995|Bade bade deshon mein...|aisi chhoti chhoti baatein hoti rehti hain, Senorita.
+n|Dilwale Dulhania Le Jayenge|1995|Ja Simran ja...|jee le apni zindagi!
+n|Dilwale Dulhania Le Jayenge|1995|Agar yeh tujhe pyaar karti hai, toh yeh...|palat ke dekhegi. Palat... palat!
+n|Dilwale Dulhania Le Jayenge|1995|Main ek Hindustani hoon...|aur main jaanta hoon ek Hindustani ladki ki izzat kya hoti hai.
+n|Kuch Kuch Hota Hai|1998|Hum ek baar jeete hain, ek baar marte hain, shaadi bhi ek baar hoti hai...|aur pyaar... ek hi baar hota hai.
+n|Kuch Kuch Hota Hai|1998|Pyaar...|dosti hai!
+n|Kuch Kuch Hota Hai|1998|Rahul is a...|cheater!
+n|Kuch Kuch Hota Hai|1998|Tussi jaa rahe ho?|Tussi na jao!
+n|Kuch Kuch Hota Hai|1998|Kuch kuch hota hai, Anjali...|tum nahi samjhogi.
+n|Dil To Pagal Hai|1997|Rahul...|naam toh suna hi hoga!
+n|Dil To Pagal Hai|1997|Someone, somewhere...|is made for you.
+n|Darr|1993|I love you...|K-K-K-Kiran!
+n|Baazigar|1993|Kabhi kabhi kuch jeetne ke liye kuch haarna padta hai...|aur haar kar jeetne waale ko Baazigar kehte hain!
+n|Damini|1993|Tareekh pe tareekh, tareekh pe tareekh...|milti rahi hai, lekin insaaf nahi mila, my lord!
+n|Damini|1993|Yeh dhai kilo ka haath jab kisi pe padta hai na...|toh aadmi uthta nahi, uth jaata hai!
+n|Ghatak|1996|Yeh mazdoor ka haath hai, Katya...|lohe ko pighla kar uska aakar badal deta hai!
+n|Andaz Apna Apna|1994|Teja main hoon...|mark idhar hai!
+n|Andaz Apna Apna|1994|Crime Master Gogo naam hai mera...|aankhen nikaal ke gotiyan khelta hoon!
+n|Andaz Apna Apna|1994|Do dost ek pyaale mein chai piyenge...|isse dosti badhti hai!
+n|Andaz Apna Apna|1994|Aap purush hi nahi...|mahapurush ho!
+n|Andaz Apna Apna|1994|Galti se...|mistake ho gaya!
+n|Agneepath|1990|Vijay Dinanath Chauhan, poora naam...|baap ka naam Dinanath Chauhan, maa ka naam Suhasini Chauhan, gaon Mandwa!
+n|Karan Arjun|1995|Mere Karan Arjun...|aayenge!
+n|Saudagar|1991|Hum tumhe maarenge, aur zaroor maarenge...|lekin bandook bhi hamari hogi, goli bhi hamari hogi, aur waqt bhi hamara hoga!
+n|Tirangaa|1993|Na talwar ki dhaar se, na goliyon ki bauchhaar se...|banda darta hai toh sirf parvardigaar se!
+n|Krantiveer|1994|Aa gaye...|meri maut ka tamaasha dekhne?
+n|Satya|1998|Mumbai ka king kaun?|Bhiku Mhatre!
+n|Ghulam|1998|Aati kya Khandala?|Ghoomenge, phirenge, naachenge, gaayenge, aish karenge aur kya!
+n|Gunda|1998|Mera naam hai Bulla...|rakhta hoon main khulla!
+n|China Gate|1998|Mere mann ko bhaaya...|main kutta kaat ke laaya!|x
+o|Hera Pheri|2000|Utha le re baba, utha le...|mere ko nahi re, in dono ko utha le!
+o|Hera Pheri|2000|Yeh Baburao ka...|style hai!
+o|Hera Pheri|2000|Pachchees din mein...|paisa double!
+o|Hera Pheri|2000|Khopdi tod...|saale ka!|x
+o|Mohabbatein|2000|Parampara, pratishtha...|anushasan!
+o|Kabhi Khushi Kabhie Gham|2001|Keh diya na...|bas keh diya!
+o|Gadar|2001|Hindustan zindabad tha...|zindabad hai, aur zindabad rahega!
+o|Devdas|2002|Kaun kambakht hai jo bardaasht karne ke liye peeta hai?|Hum toh peete hain ki yahan baith sakein, tumhe dekh sakein, tumhe bardaasht kar sakein.|x
+o|Devdas|2002|Babuji ne kaha gaon chhod do, sab ne kaha Paro ko chhod do...|Paro ne kaha sharaab chhod do. Ek din aayega jab woh kahenge, duniya hi chhod do!|x
+o|Munna Bhai MBBS|2003|Tension lene ka nahi...|sirf dene ka!
+o|Munna Bhai MBBS|2003|Jaadu ki...|jhappi!
+o|Lage Raho Munna Bhai|2006|Gooood morning...|Mumbaaai!
+o|Koi... Mil Gaya|2003|Jaadoo ko chahiye...|dhoop!
+o|Sarkar|2005|Mujhe jo sahi lagta hai, main karta hoon...|chahe woh bhagwan ke khilaaf ho, samaaj ke khilaaf ho, ya poore system ke khilaaf!
+o|Rang De Basanti|2006|Koi bhi desh perfect nahi hota...|use perfect banana padta hai.
+o|Om Shanti Om|2007|Picture abhi...|baaki hai mere dost!
+o|Om Shanti Om|2007|Ek chutki sindoor ki keemat...|tum kya jaano Ramesh babu!
+o|Om Shanti Om|2007|Kehte hain agar kisi cheez ko dil se chaho...|toh puri kaaynaat usse tumse milane ki koshish mein lag jaati hai.
+o|Welcome|2007|Control Uday...|control!
+o|Chak De! India|2007|Sattar minute...|sattar minute hai tumhare paas!
+o|Chak De! India|2007|Mujhe states ke naam na sunai dete hain, na dikhai dete hain...|sirf ek mulk ka naam sunai deta hai: I-N-D-I-A!
+o|Jab We Met|2007|Main apni...|favourite hoon!
+o|Jab We Met|2007|Jab koi pyaar mein hota hai na...|toh koi sahi galat nahi hota.
+o|Guru|2007|Jab log tumhare khilaaf bolne lagein...|toh samjho tum tarakki kar rahe ho!
+o|A Wednesday!|2008|I'm just a...|stupid common man!
+o|3 Idiots|2009|All is...|well!
+o|3 Idiots|2009|Kaabil bano...|kaamyaabi jhak maar ke peeche aayegi!
+o|3 Idiots|2009|Dost fail ho jaaye toh dukh hota hai...|lekin dost first aa jaaye toh zyada dukh hota hai!
+o|3 Idiots|2009|Life is a race...|agar tez nahi bhaagoge toh koi tumhe kuchal ke aage nikal jayega!
+o|3 Idiots|2009|Jahanpanah, tussi great ho...|tohfa kabool karo!
+o|Wanted|2009|Ek baar jo maine commitment kar di...|uske baad toh main khud ki bhi nahi sunta!
+m|Dabangg|2010|Thappad se darr nahi lagta sahab...|pyaar se lagta hai!
+m|Dabangg|2010|Hum yahan ke Robin Hood hain...|Robin Hood Pandey!
+m|My Name Is Khan|2010|My name is Khan...|and I am not a terrorist.
+m|Singham|2011|Aata majhi...|satakli!
+m|Bodyguard|2011|Mujh par ek ehsaan karna...|ki mujh par koi ehsaan na karna!
+m|The Dirty Picture|2011|Filmein sirf teen cheezon ki wajah se chalti hain...|entertainment, entertainment, entertainment!
+m|Zindagi Na Milegi Dobara|2011|Insaan ko dabbe mein sirf tab hona chahiye...|jab woh mar chuka ho.
+m|Rockstar|2011|Yahan se bahut door, galat aur sahi ke paar, ek maidan hai...|main wahan miloonga tujhe.
+m|Gangs of Wasseypur|2012|Baap ka, dada ka, bhai ka...|sabka badla lega re tera Faizal!
+m|Gangs of Wasseypur|2012|Keh ke...|lenge!
+m|Gangs of Wasseypur|2012|Beta...|tumse na ho payega!
+m|Gangs of Wasseypur|2012|Sardar Khan naam hai humara...|bata dijiyega usko!
+m|Gangs of Wasseypur|2012|Yeh dukh kaahe...|khatam nahi hota hai be?
+m|Rowdy Rathore|2012|Jo main bolta hoon woh main karta hoon...|aur jo main nahi bolta, woh main definitely karta hoon!
+m|Rowdy Rathore|2012|Don't...|angry me!
+m|Paan Singh Tomar|2012|Beehad mein baaghi hote hain...|dacait milte hain Parliament mein!
+m|Yeh Jawaani Hai Deewani|2013|Main udna chahta hoon, daudna chahta hoon, girna bhi chahta hoon...|bas rukna nahi chahta.
+m|Yeh Jawaani Hai Deewani|2013|Yaadein mithai ke dibbe ki tarah hoti hain...|ek baar khula toh sirf ek tukda nahi kha paoge.
+m|Chennai Express|2013|Don't underestimate the power of a...|common man!
+m|Kick|2014|Mere baare mein itna mat sochna. Main...|dil mein aata hoon, samajh mein nahi!
+m|Heropanti|2014|Chhoti bachchi ho...|kya?
+m|Bajirao Mastani|2015|Bajirao ne Mastani se mohabbat ki hai...|aiyaashi nahi!
+m|Drishyam|2015|2 aur 3 October ko...|hum Panjim gaye the, satsang mein!
+m|Baahubali (Hindi)|2015|Mera vachan hi...|hai shaasan!
+m|Baahubali 2 (Hindi)|2017|Katappa ne Baahubali ko...|kyun maara?
+m|Dangal|2016|Mhaari chhoriyan chhoron se...|kam hai ke?
+m|Dangal|2016|Gold toh gold hota hai...|chhora laaye ya chhori!
+m|Sultan|2016|Koi tab tak nahi haarta...|jab tak woh khud haar nahi maanta.
+m|Pink|2016|No means...|no!
+m|Raees|2017|Ammi jaan kehti thi, koi dhanda chhota nahi hota...|aur dhande se bada koi dharam nahi hota!
+m|Raees|2017|Baniye ka dimaag...|aur miyanbhai ki daring!
+m|Tiger Zinda Hai|2017|Shikaar toh sab karte hain...|lekin Tiger se behtar shikaar koi nahi karta!
+m|Stree|2018|O Stree...|kal aana!
+m|Stree|2018|Woh stree hai...|kuch bhi kar sakti hai!
+m|Uri: The Surgical Strike|2019|How's the josh?|High, sir!
+m|Uri: The Surgical Strike|2019|Yeh naya Hindustan hai...|ghar mein ghusega bhi aur maarega bhi!
+m|Gully Boy|2019|Apna time...|aayega!
+m|Super 30|2019|Ab raja ka beta raja nahi banega...|raja wahi banega jo haqdaar hoga!
+m|Shershaah|2021|Yeh dil maange...|more!
+m|Pushpa (Hindi)|2021|Pushpa naam sunke flower samjhe kya?|Flower nahi, fire hai main!
+m|Pushpa (Hindi)|2021|Pushpa... main jhukega...|nahi saala!|x
+m|Pushpa 2 (Hindi)|2024|Pushpa naam sunkar national samjhe kya?|International hai main!
+m|KGF Chapter 2 (Hindi)|2022|Violence, violence, violence...|I don't like it, I avoid. But violence likes me, I can't avoid!
+m|Gangubai Kathiawadi|2022|Kamathipura mein kabhi amavas ki raat nahi hoti...|kyunki wahan Gangu rehti hai!|x
+m|Jawan|2023|Bete ko haath lagane se pehle...|baap se baat kar!
+m|Pathaan|2023|Party Pathaan ke ghar pe rakhoge toh...|mehmaan nawazi ke liye Pathaan toh aayega hi!
+`;
+
+const BUILTIN = RAW.trim().split("\n").map((l,i)=>{const [e,f,y,p,a,x]=l.split("|");return {id:"b"+i,e,f,y,p,a,x:!!x};});
+
+const MEMES = [
+  ["😈","Mogambo khush hua!"],["💯","Ek number, bhidu!"],["🤯","Yeh toh bada toing hai!"],
+  ["🍳","Rasode mein kaun tha?"],["🤨","Aayein?"],["😵‍💫","Moye moye..."],
+  ["💃","Kitna filmy hai yaar!"],["🫡","Tussi great ho!"],["🎉","Picture abhi baaki hai!"],
+  ["👶","Choti si Savi, bada sa jalwa!"],["🎂","Pehla birthday, pehli party!"],["🎈","Ek saal, full kamaal!"],
+  ["👑","Savi ka birthday, Savi ka rule!"],["🧸","Birthday baby ka swag alag hai"],["🍼","Savi khush hui!"],
+  ["🍰","Cake kab katega?"],["🥳","Ek saal ki ho gayi hamari Savi!"],["🌟","Savi naam toh suna hi hoga!"]
+];
+
+/* ---------- state ---------- */
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+};
+const S = {
+  off:new Set(store.get("savi-off",[])),   // disabled film keys ("era|film")
+  mine:store.get("savi-mine",[]),
+  timer:store.get("savi-timer",10),
+  family:store.get("savi-family",true),
+  seen:new Set(), cur:null, revealed:false, tick:null, n:0
+};
+const $ = id=>document.getElementById(id);
+const pick = a=>a[Math.floor(Math.random()*a.length)];
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const all = ()=>[...BUILTIN, ...S.mine];
+const fkey = d=>d.e+"|"+d.f;
+const pool = ()=>all().filter(d=>!S.off.has(fkey(d)) && !(S.family && d.x));
+function save(){ store.set("savi-off",[...S.off]); store.set("savi-mine",S.mine); store.set("savi-timer",S.timer); store.set("savi-family",S.family); }
+
+function filmsByEra(){
+  const m={}; ERAS.forEach(e=>m[e.id]=new Map());
+  all().forEach(d=>{ const map=m[d.e]; map.set(d.f,(map.get(d.f)||0)+1); });
+  return m;
+}
+
+/* ---------- toggles ---------- */
+function renderToggles(){
+  const fbe=filmsByEra();
+  $("eraChips").innerHTML = ERAS.map(e=>{
+    const films=[...fbe[e.id].keys()];
+    const on=films.filter(f=>!S.off.has(e.id+"|"+f)).length;
+    const full=on===films.length&&on>0, part=on>0&&!full;
+    return `<button class="chip" data-era="${e.id}" aria-pressed="${on>0}" data-partial="${part}">${e.label} <small>${e.sub}</small></button>`;
+  }).join("");
+  $("eraChips").querySelectorAll("button").forEach(b=>b.onclick=()=>toggleEra(b.dataset.era));
+
+  $("filmGroups").innerHTML = ERAS.map(e=>{
+    const films=[...fbe[e.id].entries()].sort((a,b)=>a[0].localeCompare(b[0]));
+    if(!films.length) return "";
+    return `<div class="era-group"><h3>${e.label} <button data-all="${e.id}">All on</button><button data-none="${e.id}">All off</button></h3>
+      <div class="films">${films.map(([f,c])=>`<button class="chip" data-film="${esc(e.id+"|"+f)}" aria-pressed="${!S.off.has(e.id+"|"+f)}">${esc(f)} <small>${c}</small></button>`).join("")}</div></div>`;
+  }).join("");
+  $("filmGroups").querySelectorAll("[data-film]").forEach(b=>b.onclick=()=>{
+    const k=b.dataset.film; S.off.has(k)?S.off.delete(k):S.off.add(k); changed();
+  });
+  $("filmGroups").querySelectorAll("[data-all]").forEach(b=>b.onclick=()=>setEra(b.dataset.all,true));
+  $("filmGroups").querySelectorAll("[data-none]").forEach(b=>b.onclick=()=>setEra(b.dataset.none,false));
+
+  const p=pool().length, films=new Set(pool().map(fkey)).size;
+  $("poolInfo").textContent = `${p} dialogues from ${films} movies are in play.`;
+
+  $("timerChips").innerHTML = [0,10,15,20].map(v=>`<button class="chip" data-t="${v}" aria-pressed="${S.timer===v}">${v?v+" sec":"Off"}</button>`).join("");
+  $("timerChips").querySelectorAll("button").forEach(b=>b.onclick=()=>{ S.timer=+b.dataset.t; save(); renderToggles(); if(S.cur&&!S.revealed) startTimer(); });
+  $("famChip").setAttribute("aria-pressed",S.family);
+}
+$("famChip").onclick=()=>{ S.family=!S.family; changed(); };
+function setEra(id,on){ filmsByEra()[id].forEach((_,f)=>{ const k=id+"|"+f; on?S.off.delete(k):S.off.add(k); }); changed(); }
+function toggleEra(id){
+  const films=[...filmsByEra()[id].keys()];
+  const anyOn=films.some(f=>!S.off.has(id+"|"+f));
+  setEra(id,!anyOn);
+}
+function changed(){ save(); renderToggles(); updateCount(); }
+
+/* ---------- game ---------- */
+function next(){
+  const p=pool();
+  if(!p.length){ showEmpty(); return; }
+  let fresh=p.filter(d=>!S.seen.has(d.id));
+  if(!fresh.length){ S.seen.clear(); fresh=p; popMeme("🔁","Reel rewound! Starting fresh"); }
+  let d=pick(fresh);
+  if(S.cur && fresh.length>1 && d.id===S.cur.id) d=pick(fresh.filter(x=>x.id!==S.cur.id));
+  S.seen.add(d.id); S.cur=d; S.revealed=false; S.n++;
+  $("intro").classList.add("hidden"); $("card").classList.remove("hidden");
+  $("eraTag").textContent = ERAS.find(e=>e.id===d.e).label+" 🎞️";
+  $("prompt").textContent=d.p;
+  $("answer").textContent=d.a; $("answer").classList.add("hidden");
+  $("film").textContent = d.y ? `${d.f} (${d.y})` : d.f; $("film").classList.add("hidden");
+  $("hintBtn").disabled=false; $("revealBtn").disabled=false;
+  $("timeup").textContent="";
+  updateCount(); startTimer();
+}
+function showEmpty(){
+  clearInterval(S.tick);
+  $("intro").classList.add("hidden"); $("card").classList.remove("hidden");
+  $("eraTag").textContent="No movies selected";
+  $("prompt").textContent="Turn on an era or a few movies to keep the party going.";
+  ["answer","film","timerBar"].forEach(i=>$(i).classList.add("hidden"));
+  $("hintBtn").disabled=true; $("revealBtn").disabled=true; S.cur=null;
+}
+function updateCount(){
+  const p=pool(); const left=p.filter(d=>!S.seen.has(d.id)).length;
+  $("count").textContent = S.cur ? `Dialogue ${S.n} 🎬 ${left} unseen left in the reel` : "";
+}
+function startTimer(){
+  clearInterval(S.tick);
+  const bar=$("timerBar"), fill=$("timerFill");
+  if(!S.timer||!S.cur){ bar.classList.add("hidden"); return; }
+  bar.classList.remove("hidden"); $("timeup").textContent="";
+  const total=S.timer*1000, t0=Date.now(); fill.style.transform="scaleX(1)";
+  S.tick=setInterval(()=>{
+    const left=Math.max(0,1-(Date.now()-t0)/total);
+    fill.style.transform=`scaleX(${left})`;
+    if(left<=0){ clearInterval(S.tick); if(!S.revealed) $("timeup").textContent="⏰ Time's up!"; }
+  },100);
+}
+function hint(){ if(!S.cur||S.revealed) return; $("film").classList.remove("hidden"); $("hintBtn").disabled=true; }
+function reveal(){
+  if(!S.cur||S.revealed) return;
+  S.revealed=true; clearInterval(S.tick); $("timeup").textContent="";
+  $("answer").classList.remove("hidden"); $("film").classList.remove("hidden");
+  $("hintBtn").disabled=true; $("revealBtn").disabled=true;
+  const m=pick(MEMES); popMeme(m[0],m[1]); confetti(90);
+}
+$("startBtn").onclick=()=>{ confetti(140); next(); };
+$("nextBtn").onclick=next; $("hintBtn").onclick=hint; $("revealBtn").onclick=reveal;
+document.addEventListener("keydown",e=>{
+  if(["INPUT","SELECT","TEXTAREA","BUTTON","SUMMARY"].includes(e.target.tagName) && e.key===" ") return;
+  if(["INPUT","SELECT","TEXTAREA"].includes(e.target.tagName)) return;
+  const k=e.key.toLowerCase();
+  if(k==="h") hint(); else if(k==="r") reveal(); else if(k==="n"||k===" "){ e.preventDefault(); next(); }
+});
+
+/* ---------- add your own ---------- */
+$("fEra").innerHTML = ERAS.map(e=>`<option value="${e.id}">${e.label}</option>`).join("");
+function renderMine(){
+  $("mine").innerHTML = S.mine.map((d,i)=>`<li><span>${esc(d.p)} <b>${esc(d.a)}</b> (${esc(d.f)})</span><button data-i="${i}">Remove</button></li>`).join("");
+  $("mine").querySelectorAll("button").forEach(b=>b.onclick=()=>{ S.mine.splice(+b.dataset.i,1); changed(); renderMine(); });
+}
+$("fAdd").onclick=()=>{
+  const p=$("fPrompt").value.trim(), a=$("fAnswer").value.trim(), f=$("fFilm").value.trim()||"Savi special", e=$("fEra").value;
+  if(!p||!a){ $("fErr").textContent="Fill in both halves of the dialogue to add it."; return; }
+  $("fErr").textContent="";
+  S.mine.push({id:"u"+Date.now(),e,f,y:"",p,a});
+  ["fPrompt","fAnswer","fFilm"].forEach(i=>$(i).value="");
+  changed(); renderMine(); popMeme("🎬","Added to the reel!");
+};
+
+/* ---------- meme + confetti ---------- */
+let memeT;
+function popMeme(e,t){ $("memeE").textContent=e; $("memeT").textContent=t; const m=$("meme"); m.classList.add("show"); clearTimeout(memeT); memeT=setTimeout(()=>m.classList.remove("show"),1600); }
+const cv=$("confetti"), cx=cv.getContext("2d"); let bits=[], raf=null;
+const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function sizeCv(){ cv.width=innerWidth*devicePixelRatio; cv.height=innerHeight*devicePixelRatio; }
+addEventListener("resize",sizeCv); sizeCv();
+function confetti(n){
+  if(reduce) return;
+  const cs=getComputedStyle(document.documentElement);
+  const cols=["--rani","--marigold","--teal","--bulb"].map(v=>cs.getPropertyValue(v).trim()).concat(["#8FB8FF","#C9A7FF","#FF9CC2"]);
+  const r=devicePixelRatio;
+  for(let i=0;i<n;i++) bits.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.4,vx:(Math.random()-.5)*3*r,vy:(2+Math.random()*4)*r,s:(5+Math.random()*7)*r,rot:Math.random()*6,vr:(Math.random()-.5)*.3,c:pick(cols),circ:Math.random()<.3});
+  if(!raf) loop();
+}
+function loop(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  bits.forEach(b=>{ b.x+=b.vx; b.y+=b.vy; b.vy+=.04*devicePixelRatio; b.rot+=b.vr; cx.save(); cx.translate(b.x,b.y); cx.rotate(b.rot); cx.fillStyle=b.c;
+    if(b.circ){cx.beginPath();cx.arc(0,0,b.s/2.4,0,7);cx.fill();} else cx.fillRect(-b.s/2,-b.s/4,b.s,b.s/2); cx.restore(); });
+  bits=bits.filter(b=>b.y<cv.height+40);
+  raf = bits.length ? requestAnimationFrame(loop) : (cx.clearRect(0,0,cv.width,cv.height), null);
+}
+
+(function(){ const sky=document.getElementById("sky"); const icons=["🎈","🎈","🎈","⭐","🎈","🧸","🎈","🎀","🎈","🎈"];
+  icons.forEach((ic,i)=>{ const s=document.createElement("span"); s.textContent=ic; s.style.left=(5+i*9.5)+"%";
+    s.style.animationDuration=(14+Math.random()*10)+"s"; s.style.animationDelay=(-Math.random()*20)+"s";
+    if(ic==="🎈") s.style.filter=`hue-rotate(${Math.floor(Math.random()*300)}deg)`; sky.appendChild(s); }); })();
+renderToggles(); renderMine();
+setTimeout(()=>confetti(200),300);
+</script>
+</body>
+</html>

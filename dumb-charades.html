@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Savi's Party: Dumb Charades</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="theme.js"></script>
+<style>
+:root{
+  --bg:#FFF6E5; --ink:#3B2410; --muted:#8A6A4A; --card:#FFFFFF; --line:#F1D7AE;
+  --a:#E8590C; --b:#1971C2; --go:#2F9E44; --ring:#F1D7AE;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#20160C; --ink:#FFF1DD; --muted:#CDB08A; --card:#2E2014; --line:#5A4129; --a:#FF7A2E; --b:#4DABF7; --go:#51CF66; --ring:#5A4129; }
+}
+:root[data-theme="dark"]{ --bg:#20160C; --ink:#FFF1DD; --muted:#CDB08A; --card:#2E2014; --line:#5A4129; --a:#FF7A2E; --b:#4DABF7; --go:#51CF66; --ring:#5A4129; }
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Baloo 2",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:18px;overflow-x:hidden}
+.wrap{max-width:680px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-direction:column;gap:14px}
+header{text-align:center}
+h1{margin:0;font-weight:800;font-size:clamp(2rem,8vw,3.2rem);line-height:1}
+h1 span{color:var(--a)}
+.sub{color:var(--muted)}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.team{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:10px 12px;text-align:center}
+.team .n{font-weight:700}
+.team .p{font-size:2.6rem;font-weight:800;line-height:1}
+.team.on{border-color:currentColor}
+.team.ta{color:var(--a)} .team.tb{color:var(--b)}
+.team .n,.team .p{color:var(--ink)}
+.team.on .n{color:inherit}
+.card{background:var(--card);border:3px dashed var(--line);border-radius:22px;padding:22px;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.turn{font-weight:700;color:var(--muted)}
+.film{font-size:clamp(1.8rem,7vw,2.8rem);font-weight:800;line-height:1.1;margin:0;transition:filter .15s}
+.film.hidden{filter:blur(16px);user-select:none}
+.meta{color:var(--muted);font-size:1rem}
+.peek{-webkit-user-select:none;user-select:none;touch-action:none}
+.timer{position:relative;width:120px;aspect-ratio:1}
+.timer svg{width:100%;height:100%;transform:rotate(-90deg)}
+.timer .track{stroke:var(--ring)} .timer .bar{stroke:var(--go);transition:stroke-dashoffset .2s linear}
+.timer.urgent .bar{stroke:var(--a)}
+.timer .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2.6rem;font-weight:800}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+button{font:800 1.08rem "Baloo 2",system-ui,sans-serif;border:0;border-radius:999px;padding:12px 20px;min-height:48px;cursor:pointer;transition:transform .1s}
+button:active{transform:scale(.95)}
+button:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+button:disabled{opacity:.4;cursor:default}
+.go{background:var(--go);color:#fff}
+.hit{background:var(--a);color:#fff}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.rules{font-size:.95rem;color:var(--muted);text-align:center;margin:0}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>Dumb <span>Charades</span></h1>
+    <div class="sub">Savi's first birthday: act it out, no talking!</div>
+  </header>
+  <div class="teams">
+    <div class="team ta on" id="tA"><div class="n">Team A</div><div class="p" id="pA">0</div></div>
+    <div class="team tb" id="tB"><div class="n">Team B</div><div class="p" id="pB">0</div></div>
+  </div>
+  <section class="card" aria-live="polite">
+    <div class="turn" id="turn">Team A's turn. Send up an actor!</div>
+    <p class="film hidden" id="film">Press Next film</p>
+    <div class="meta" id="meta"></div>
+    <button class="ghost peek" id="peek">Hold to peek (actor only)</button>
+    <div class="timer" id="timer"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52" fill="none" stroke-width="12"/><circle class="bar" id="bar" cx="60" cy="60" r="52" fill="none" stroke-width="12" stroke-linecap="round"/></svg><div class="num" id="num">90</div></div>
+    <div class="row">
+      <button class="go" id="start">Start timer</button>
+      <button class="hit" id="got">Guessed it! +1</button>
+    </div>
+    <div class="row">
+      <button class="ghost" id="nextFilm">Next film</button>
+      <button class="ghost" id="pass">Pass turn</button>
+      <button class="ghost" id="reset">Reset scores</button>
+    </div>
+  </section>
+  <p class="rules">Classic signs: fingers for number of words, tug your ear for "sounds like", hands like a reel for film. 90 seconds per turn.</p>
+</main>
+<script>
+const FILMS = ["Sholay","Deewaar","Don","Zanjeer","Anand","Bobby","Padosan","Guide","Pakeezah","Mughal-e-Azam","Mother India","Chupke Chupke","Golmaal","Amar Akbar Anthony","Mr. India","Qayamat Se Qayamat Tak","Maine Pyar Kiya","Chandni","Tezaab","Ram Lakhan","Baazigar","Darr","Hum Aapke Hain Koun..!","Andaz Apna Apna","Dilwale Dulhania Le Jayenge","Rangeela","Karan Arjun","Border","Dil To Pagal Hai","Kuch Kuch Hota Hai","Satya","Dil Se..","Taal","Hum Dil De Chuke Sanam","Kaho Naa... Pyaar Hai","Hera Pheri","Mohabbatein","Lagaan","Dil Chahta Hai","Gadar","Kabhi Khushi Kabhie Gham","Devdas","Koi... Mil Gaya","Munna Bhai M.B.B.S.","Kal Ho Naa Ho","Main Hoon Na","Swades","Veer-Zaara","Black","Bunty Aur Babli","Rang De Basanti","Krrish","Dhoom","Lage Raho Munna Bhai","Chak De! India","Taare Zameen Par","Jab We Met","Om Shanti Om","Welcome","Bhool Bhulaiyaa","Ghajini","Rab Ne Bana Di Jodi","3 Idiots","Dabangg","Zindagi Na Milegi Dobara","Singham","The Dirty Picture","Barfi!","Kahaani","English Vinglish","Chennai Express","Yeh Jawaani Hai Deewani","Bhaag Milkha Bhaag","Queen","PK","Piku","Bajrangi Bhaijaan","Bajirao Mastani","Dangal","Badhaai Ho","Stree","Andhadhun","Gully Boy","Uri: The Surgical Strike","Shershaah","Pushpa","RRR","Jawan","12th Fail","Laapataa Ladies","Toilet: Ek Prem Katha","Padman","Golmaal Again","Housefull","Phir Hera Pheri","Jodhaa Akbar","Kick","Sultan","Dhamaal"];
+const DURATION=90, R=52, C=2*Math.PI*R;
+const $=id=>document.getElementById(id);
+let team=0, pts=[0,0], deck=[], cur=null, left=DURATION, tick=null, endAt=0;
+function draw(){ if(!deck.length){deck=FILMS.slice();for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}} return deck.pop(); }
+function words(t){ return t.replace(/[^A-Za-z0-9\s]/g," ").trim().split(/\s+/).length; }
+function nextFilm(){ cur=draw(); $("film").textContent=cur; $("film").classList.add("hidden"); $("meta").textContent=`${words(cur)} word${words(cur)>1?"s":""}`; resetTimer(); }
+function paint(){ $("num").textContent=Math.ceil(left); $("bar").style.strokeDasharray=C; $("bar").style.strokeDashoffset=C*(1-left/DURATION); $("timer").classList.toggle("urgent",left<=10&&left>0); }
+function startTimer(){ if(!cur) nextFilm(); if(tick){ stop(); return; } if(left<=0) left=DURATION; endAt=performance.now()+left*1000; $("start").textContent="Pause";
+  tick=setInterval(()=>{ left=Math.max(0,(endAt-performance.now())/1000); paint(); if(left<=0){ stop(); $("start").textContent="Time's up!"; beep(); } },100); }
+function stop(){ clearInterval(tick); tick=null; if(left>0) $("start").textContent="Resume"; }
+function resetTimer(){ clearInterval(tick); tick=null; left=DURATION; $("start").textContent="Start timer"; paint(); }
+function setTeam(t){ team=t; $("tA").classList.toggle("on",t===0); $("tB").classList.toggle("on",t===1); $("turn").textContent=`Team ${t?"B":"A"}'s turn. Send up an actor!`; }
+function score(){ pts[team]++; $("pA").textContent=pts[0]; $("pB").textContent=pts[1]; $("film").classList.remove("hidden"); stop(); setTimeout(()=>{ setTeam(1-team); nextFilm(); },1400); }
+$("start").onclick=startTimer; $("got").onclick=()=>{ if(cur) score(); };
+$("nextFilm").onclick=nextFilm; $("pass").onclick=()=>{ setTeam(1-team); nextFilm(); };
+$("reset").onclick=()=>{ pts=[0,0]; $("pA").textContent=0; $("pB").textContent=0; setTeam(0); resetTimer(); };
+(function(){ const b=$("peek"), f=$("film"); const on=v=>{ if(!cur&&v) nextFilm(); f.classList.toggle("hidden",!v); };
+  b.addEventListener("pointerdown",e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(_){} on(true);});
+  ["pointerup","pointercancel","lostpointercapture"].forEach(ev=>b.addEventListener(ev,()=>on(false)));
+  b.addEventListener("contextmenu",e=>e.preventDefault());
+  b.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();on(true);}}); b.addEventListener("keyup",()=>on(false)); })();
+let ac=null; function beep(){ try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); [523,659,784].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.2,ac.currentTime+i*.15);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+i*.15+.3);o.connect(g).connect(ac.destination);o.start(ac.currentTime+i*.15);o.stop(ac.currentTime+i*.15+.3);}); }catch(e){} }
+paint();
+</script>
+</body>
+</html>

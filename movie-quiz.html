@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Savi's 1st Birthday Movie Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF2F6; --ink:#3B1F4A; --soft:#7A5A86; --card:#FFFFFF; --line:#F6C9DA;
+  --pink:#FF4F86; --sun:#FFC23C; --mint:#2EC4A0; --lilac:#8E6CFF; --ring-track:#FBDDE8; --ans:#FFF1C9;
+  --dot1:rgba(255,79,134,.18); --dot2:rgba(46,196,160,.18); --dot3:rgba(255,194,60,.25);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#26142F; --ink:#FFF0F6; --soft:#D6B8E0; --card:#371F44; --line:#5A3568;
+    --pink:#FF6B9A; --sun:#FFCC55; --mint:#45D9B4; --lilac:#A68BFF; --ring-track:#4A2A58; --ans:#4A3418;
+    --dot1:rgba(255,107,154,.16); --dot2:rgba(69,217,180,.14); --dot3:rgba(255,204,85,.16);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#26142F; --ink:#FFF0F6; --soft:#D6B8E0; --card:#371F44; --line:#5A3568;
+  --pink:#FF6B9A; --sun:#FFCC55; --mint:#45D9B4; --lilac:#A68BFF; --ring-track:#4A2A58; --ans:#4A3418;
+  --dot1:rgba(255,107,154,.16); --dot2:rgba(69,217,180,.14); --dot3:rgba(255,204,85,.16);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%;}
+*,*::before,*::after{box-sizing:inherit;}
+body{margin:0;min-height:100%;color:var(--ink);font-family:"Baloo 2","Trebuchet MS",system-ui,sans-serif;font-size:1.08rem;line-height:1.5;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(circle at 12px 12px,var(--dot1) 5px,transparent 6px),
+    radial-gradient(circle at 52px 40px,var(--dot2) 4px,transparent 5px),
+    radial-gradient(circle at 30px 70px,var(--dot3) 6px,transparent 7px);
+  background-size:90px 90px;
+}
+.wrap{max-width:600px;margin:0 auto;padding:1rem 1rem 2.5rem;}
+button{font:inherit;cursor:pointer;color:inherit;}
+button:focus-visible{outline:3px solid var(--lilac);outline-offset:2px;}
+
+/* bunting */
+.bunting{display:block;width:100%;height:42px;margin-bottom:.4rem;}
+
+/* intro */
+.hero{text-align:center;padding-top:.6rem;}
+.balloons{width:170px;height:auto;margin:0 auto;display:block;}
+@media (prefers-reduced-motion: no-preference){
+  .balloons g{animation:float 4s ease-in-out infinite;transform-origin:center bottom;}
+  .balloons g:nth-child(2){animation-delay:-1.3s}
+  .balloons g:nth-child(3){animation-delay:-2.6s}
+  @keyframes float{50%{transform:translateY(-8px)}}
+}
+.big-one{font-weight:800;font-size:clamp(3.6rem,18vw,5.5rem);line-height:.9;margin:.2rem 0 0;color:var(--pink);}
+.hero h1{font-weight:800;font-size:clamp(2rem,8vw,2.8rem);line-height:1.05;margin:.2rem 0 .3rem;}
+.hero .sub{font-weight:700;font-size:1.25rem;color:var(--lilac);margin:0 0 .4rem;}
+.lede{color:var(--soft);margin:0 auto .5rem;max-width:40ch;}
+.primary{display:block;width:100%;border:none;border-radius:999px;padding:.9rem 1.2rem;font-weight:800;font-size:1.2rem;background:var(--pink);color:#fff;margin-top:1.2rem;box-shadow:0 4px 0 #c22a5f;}
+.primary:active{transform:translateY(2px);box-shadow:0 2px 0 #c22a5f;}
+.secondary{border:2px solid var(--ink);background:var(--card);border-radius:999px;padding:.6rem 1rem;font-weight:700;}
+.rules{margin-top:1.6rem;padding:1rem 1.1rem;background:var(--card);border:2px dashed var(--line);border-radius:14px;text-align:left;font-size:1rem;}
+.rules p{margin:.15rem 0;}
+
+/* play header */
+.play-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.7rem;}
+.party-tag{font-weight:800;font-size:1.15rem;line-height:1.1;}
+.party-tag span{color:var(--pink);}
+.eras{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1rem;}
+.era{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:.35rem .95rem;font-weight:700;font-size:1rem;line-height:1.2;text-align:center;}
+.era small{display:block;font-weight:500;font-size:.75rem;color:var(--soft);}
+.era[aria-pressed="true"]{color:#fff;border-color:transparent;}
+.era[aria-pressed="true"] small{color:rgba(255,255,255,.85);}
+.era[data-era="old"][aria-pressed="true"]{background:var(--lilac);}
+.era[data-era="mid"][aria-pressed="true"]{background:var(--mint);}
+.era[data-era="new"][aria-pressed="true"]{background:var(--pink);}
+.era-note{font-size:.88rem;color:var(--soft);margin:-.6rem 0 .8rem;min-height:1.2em;}
+
+.story{background:var(--card);border:3px solid var(--sun);border-radius:18px;padding:1.2rem 1.25rem;position:relative;}
+.story p{margin:0;font-size:clamp(1.15rem,4.4vw,1.35rem);line-height:1.55;font-weight:500;}
+.answer{margin-top:.8rem;border-radius:16px;background:var(--ans);padding:.85rem 1.1rem;display:flex;align-items:center;justify-content:space-between;gap:.8rem;}
+.answer .lbl{font-size:.9rem;color:var(--soft);font-weight:700;}
+.answer .title{font-weight:800;font-size:clamp(1.5rem,6vw,2rem);line-height:1.1;margin:0;}
+.answer .meta{font-size:.92rem;color:var(--soft);}
+.answer.covered .title,.answer.covered .meta{filter:blur(14px);user-select:none;}
+.cover-btn{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none;}
+.cover-btn{flex:none;border:2px solid var(--ink);background:transparent;border-radius:999px;padding:.3rem .8rem;font-size:.9rem;font-weight:700;}
+
+.timer-row{display:flex;align-items:center;gap:1rem;margin:1.3rem 0 .3rem;}
+.timer{position:relative;width:128px;aspect-ratio:1;flex:none;}
+.timer svg{width:100%;height:100%;transform:rotate(-90deg);}
+.timer .track{stroke:var(--ring-track);}
+.timer .bar{stroke:var(--mint);transition:stroke-dashoffset .25s linear,stroke .3s;}
+.timer.urgent .bar{stroke:var(--pink);}
+.timer .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:3rem;line-height:1;}
+.timer.urgent .num{color:var(--pink);}
+@media (prefers-reduced-motion: no-preference){
+  .timer.urgent .num{animation:beat 1s ease-in-out infinite;}
+  @keyframes beat{50%{transform:scale(1.1)}}
+}
+.timer-btns{display:flex;flex-direction:column;gap:.5rem;flex:1;}
+.timer-btns .primary{margin-top:0;padding:.7rem 1rem;font-size:1.05rem;background:var(--mint);box-shadow:0 4px 0 #1e8f74;}
+.next{background:var(--lilac)!important;box-shadow:0 4px 0 #5f43c4!important;}
+.footer-actions{display:flex;justify-content:center;margin-top:1.6rem;}
+.link-btn{background:none;border:none;color:var(--pink);font-weight:700;padding:.3rem 0;}
+
+/* confetti */
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10;}
+.confetti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;opacity:.95;animation:fall linear forwards;}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);}}
+@media (prefers-reduced-motion: reduce){ .confetti{display:none;} }
+[hidden]{display:none!important;}
+</style>
+<script src="theme.js"></script>
+</head>
+<body>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+<main class="wrap">
+
+<svg class="bunting" viewBox="0 0 600 42" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 4 Q300 30 600 4" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/>
+  <g id="flags"></g>
+</svg>
+
+<section id="intro" class="hero">
+  <svg class="balloons" viewBox="0 0 170 150" aria-hidden="true">
+    <g><path d="M45 92 Q48 120 60 148" stroke="#b9a" fill="none"/><ellipse cx="45" cy="55" rx="28" ry="36" fill="#FF4F86"/><path d="M41 90 h8 l-4 6z" fill="#FF4F86"/><ellipse cx="36" cy="42" rx="6" ry="10" fill="#fff" opacity=".35"/></g>
+    <g><path d="M85 82 Q86 115 85 148" stroke="#b9a" fill="none"/><ellipse cx="85" cy="45" rx="30" ry="38" fill="#FFC23C"/><path d="M81 82 h8 l-4 6z" fill="#FFC23C"/><ellipse cx="75" cy="31" rx="6" ry="10" fill="#fff" opacity=".4"/></g>
+    <g><path d="M125 92 Q122 120 110 148" stroke="#b9a" fill="none"/><ellipse cx="125" cy="55" rx="28" ry="36" fill="#2EC4A0"/><path d="M121 90 h8 l-4 6z" fill="#2EC4A0"/><ellipse cx="116" cy="42" rx="6" ry="10" fill="#fff" opacity=".35"/></g>
+  </svg>
+  <p class="big-one">1</p>
+  <h1>Savi's First Birthday</h1>
+  <p class="sub">Ek Minute Ki Kahani</p>
+  <p class="lede">Quiz master kahani sunata hai. Sabse pehle jo picture ka naam bataye, woh jeeta!</p>
+  <button class="primary" id="startBtn">Let's party, start quiz</button>
+  <div class="rules">
+    <p><b>How to play</b></p>
+    <p>Sirf quiz master yeh screen dekhega. Kahani padhiye aur one-minute timer start kijiye.</p>
+    <p>Sab log apna guess bolein. Time khatam hone tak koi na bata paaye, toh answer reveal kar dijiye.</p>
+  </div>
+</section>
+
+<section id="play" hidden>
+  <div class="play-head">
+    <div class="party-tag">Savi turns <span>1</span>!</div>
+  </div>
+
+  <div class="eras" role="group" aria-label="Movie eras">
+    <button class="era" data-era="old" aria-pressed="true">Purana<small>1950 to 79</small></button>
+    <button class="era" data-era="mid" aria-pressed="true">Beech Ka<small>1980 to 2005</small></button>
+    <button class="era" data-era="new" aria-pressed="true">Naya<small>2006 onwards</small></button>
+  </div>
+  <p class="era-note" id="eraNote" aria-live="polite"></p>
+
+  <div class="story"><p id="storyText"></p></div>
+
+  <div class="answer covered" id="answerBox">
+    <div>
+      <div class="lbl">Answer</div>
+      <p class="title" id="ansTitle"></p>
+      <div class="meta" id="ansMeta"></div>
+    </div>
+    <button class="cover-btn" id="coverBtn">Hold to show</button>
+  </div>
+
+  <div class="timer-row">
+    <div class="timer" id="timer">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="track" cx="60" cy="60" r="52" fill="none" stroke-width="12"/>
+        <circle class="bar" id="bar" cx="60" cy="60" r="52" fill="none" stroke-width="12" stroke-linecap="round"/>
+      </svg>
+      <div class="num" id="num" aria-live="polite">60</div>
+    </div>
+    <div class="timer-btns">
+      <button class="primary" id="timerBtn">Start timer</button>
+      <button class="secondary" id="resetBtn">Reset timer</button>
+    </div>
+  </div>
+
+  <button class="primary next" id="nextQ">Next movie</button>
+
+  <div class="footer-actions">
+    <button class="link-btn" id="endQuiz">End quiz</button>
+  </div>
+</section>
+
+</main>
+<script>
+const MOVIES = {
+  old: [
+    {t:"Mother India",y:1957,s:"Ek accident mein pati ke dono haath chale jaate hain aur woh ghar chhod ke chala jaata hai. Gaon ki ek aurat akele apne beton ko paalti hai, baadh, bhookh aur ek laalchi saahukaar se ladte hue. Saalon baad use apne hi bete ka saamna karna padta hai, jo ab daaku ban chuka hai."},
+    {t:"Mughal-e-Azam",y:1960,s:"Ek shehzaada darbaar ki ek naachne waali se pyaar kar baithta hai, aur apne baap, yaani badshah ke khilaaf khada ho jaata hai. Baap bete mein jung tak ho jaati hai, aur aakhir mein badshah us ladki ko deewar mein zinda chunwaane ka hukm de deta hai."},
+    {t:"Pyaasa",y:1957,s:"Ek struggling shaayar ko na publisher bhaav dete hain, na uske apne bhai. Jab sab ko lagta hai ki woh mar gaya, toh uski nazmein superhit ho jaati hain. Phir woh zinda wapas aata hai, aur jo log uske naam se paisa kama rahe the, woh use pehchaanne se hi mana kar dete hain."},
+    {t:"Shree 420",y:1955,s:"Ek imaandaar graduate sirf apni degree lekar paidal Bombay pahunchta hai. Shehar use jua aur ek fraud housing scheme ki duniya mein kheench leta hai. Ab use choose karna hai: aasaan paisa, ya woh gareeb school teacher jisse woh pyaar karta hai."},
+    {t:"Guide",y:1965,s:"Ek smart tourist guide ek dukhi biwi ko uski shaadi se nikal ke famous dancer bana deta hai, par khud forgery ke case mein jail chala jaata hai. Bahar aata hai toh sookhe se pareshaan gaon waale use sadhu samajh lete hain, aur woh baarish ke liye upvaas rakhta hai."},
+    {t:"Do Bigha Zamin",y:1953,s:"Ek gareeb kisaan ki chhoti si zameen par zamindaar ki nazar hai, jo wahan factory banana chahta hai. Karz chukaane ke liye kisaan Calcutta jaakar din raat haath rickshaw kheenchta hai."},
+    {t:"Chalti Ka Naam Gaadi",y:1958,s:"Teen bhai ek garage chalaate hain, aur bade bhai ne kasam khaayi hai ki ghar mein koi ladki nahi aayegi. Phir ek raat ek ladki ki car kharaab ho jaati hai, aur ek bhai ka dil aa jaata hai."},
+    {t:"Padosan",y:1968,s:"Ek seedha saadha sharmeela aadmi padosan pe fida ho jaata hai, par use music pasand hai aur isse gaana nahi aata. Uska dost peeche chhup ke gaata hai aur yeh khidki pe lip-sync karta hai. Rival hai ladki ka music teacher."},
+    {t:"Waqt",y:1965,s:"Ek ameer seth ko ghamand hai ki uski kismat uske haath mein hai, phir ek bhookamp mein uska ghar aur parivaar bikhar jaata hai. Teeno bete alag alag pal kar bade hote hain, ek toh chor ban jaata hai, aur kismat unhe saalon baad ek courtroom mein milaati hai."},
+    {t:"Anand",y:1971,s:"Ek serious cancer doctor ek aise patient ki kahani sunaata hai jiske paas sirf kuch mahine bache hain. Woh patient udaas hone se mana kar deta hai, har kisi ko dost bana leta hai, aur doctor ki zindagi badal deta hai."},
+    {t:"Haathi Mere Saathi",y:1971,s:"Ek anaath ladka haathiyon ke saath bada hota hai, woh hi uske sabse ache dost hain. Shaadi ke baad uski biwi ko darr lagta hai ki haathi unke bachche ko nuksaan pahunchaayenge, aur ek wafaadaar haathi ko iski keemat chukaani padti hai."},
+    {t:"Pakeezah",y:1972,s:"Ek tawaif ki beti train mein so rahi hoti hai, aur ek ajnabi uske pairon ki taareef mein ek chitthi chhod jaata hai. Woh us likhne waale se pyaar kar baithti hai, par uska ateet aur ek bada khaandaan beech mein aa jaate hain."},
+    {t:"Bobby",y:1973,s:"Ek ameer businessman ka teenage beta Goa ke ek gareeb Christian machhuare ki beti se pyaar kar baithta hai. Dono ke baap is rishte ke khilaaf hain, toh dono ghar se bhaag jaate hain."},
+    {t:"Zanjeer",y:1973,s:"Ek gussail, imaandaar police inspector ko baar baar sapna aata hai ek safed ghode waale aadmi ka, jiske haath mein chain ka bracelet hai. Use samajh aata hai ki isi aadmi ne bachpan mein uske maa baap ko maara tha, aur woh badla lene nikalta hai."},
+    {t:"Abhimaan",y:1973,s:"Ek famous singer gaon ki ek talented ladki se shaadi karke use apni music ki duniya mein le aata hai. Jab biwi usse zyada successful ho jaati hai, toh uska ego unki shaadi ko tod deta hai."},
+    {t:"Sholay",y:1975,s:"Ek retired police officer do chhote mote chor hire karta hai, taaki Ramgarh gaon ko darane waale ek khooni daaku ko pakda ja sake. Dheere dheere pata chalta hai ki us daaku ne uska poora parivaar khatam kiya tha aur uske dono haath kaat diye the."},
+    {t:"Deewaar",y:1975,s:"Baap ki badnaami ke baad do bhai gareebi mein bade hote hain. Bada bhai ek bada smuggler ban jaata hai, chhota police officer, aur maa kaanoon ka saath deti hai."},
+    {t:"Chupke Chupke",y:1975,s:"Ek nayi shaadi waala botany professor driver ban ke apni biwi ke jeeja ji ke saath prank karta hai, jinhe shuddh Hindi bolne ka bada shauk hai. Prank itna badh jaata hai ki aur log bhi drama mein shaamil ho jaate hain."},
+    {t:"Amar Akbar Anthony",y:1977,s:"Teen bhai bachpan mein 15 August ke din bichhad jaate hain, aur ek Hindu, ek Muslim aur ek Christian parivaar mein pal kar bade hote hain. Bade hokar woh anjaane mein milte hain, yahaan tak ki apni hi maa ko ek saath khoon dete hain."},
+    {t:"Don",y:1978,s:"Police ko pata chalta hai ki gaon ka ek seedha saadha paan khaane waala street performer bilkul ek khatarnaak underworld boss jaisa dikhta hai, jo abhi abhi maara gaya hai. Use boss ki jagah gang mein bhej diya jaata hai, par phir sach jaanne waala ek akela officer bhi mar jaata hai."},
+    {t:"Trishul",y:1978,s:"Ek aurat ko uska premi chhod deta hai aur woh akele apne bete ko paalti hai. Maa ke jaane ke baad beta ek hi maksad se business empire khada karta hai: apne ameer builder baap ko barbaad karna."},
+    {t:"Golmaal",y:1979,s:"Ek ladke ko aise strict boss ke yahaan naukri milti hai jinhe moochh waale sanskaari ladke pasand hain. Boss use hockey match mein dekh lete hain, toh woh ek bina moochh waala judwa bhai bana deta hai, aur dono role khud nibhaata hai."}
+  ],
+  mid: [
+    {t:"Mr. India",y:1987,s:"Ek gareeb aadmi jo anaath bachchon ka ghar chalaata hai, use apne papa ka ek invention milta hai: ek gadget jo use gaayab kar deta hai. Iski madad se woh ek villain se ladta hai jo ek island pe baith ke poore desh pe raaj karna chahta hai."},
+    {t:"Qayamat Se Qayamat Tak",y:1988,s:"Do dushman parivaaron ke bete aur beti ek doosre se pyaar kar baithte hain, bina jaane ki dono families ke beech kya purani dushmani hai. Woh bhaag ke jungle mein ek chhota sa ghar basaate hain, par nafrat unhe wahan bhi dhoondh leti hai."},
+    {t:"Jo Jeeta Wohi Sikandar",y:1992,s:"Dehradun mein ek chhote school ka masti khor ladka bas time pass karta hai. Jab bada inter-college cycle race se pehle uska bhai buri tarah ghayal ho jaata hai, toh woh ameer school ke ghamandi rival ko harane ki training shuru karta hai."},
+    {t:"Baazigar",y:1993,s:"Ek ladka us businessman se badla lena chahta hai jisne uska parivaar barbaad kiya. Woh businessman ki dono betiyon se pyaar ka natak karta hai, ek ko maar deta hai, aur phir naye naam se target ke aur kareeb pahunchta hai."},
+    {t:"Darr",y:1993,s:"Ek ladka college ki ek ladki pe obsessed hai, use creepy phone calls karta hai aur har jagah peecha karta hai. Uski shaadi ek navy officer se ho jaati hai, phir bhi woh unke peeche Switzerland tak pahunch jaata hai."},
+    {t:"Hum Aapke Hain Koun..!",y:1994,s:"Do bhaiyon ki shaadi do behnon se hoti hai, khoob shaadi, games aur gaane. Badi behen ki achanak maut ke baad family decide karti hai ki chhoti behen ki shaadi jeeja ji se ho, jabki woh chhote bhai se pyaar karti hai. Ghar ka kutta zaroori sandesh pahunchaata hai."},
+    {t:"Andaz Apna Apna",y:1994,s:"Do nikamme, chaalu ladke ek crorepati ki beti ko paise ke liye impress karne ki koshish karte hain. Kidnapping, galat pehchaan aur ek villain ke judwa bhai ke saath poora comedy ka circus ban jaata hai."},
+    {t:"Dilwale Dulhania Le Jayenge",y:1995,s:"London mein rehne waale do Indian ek Europe trip pe milte hain aur pyaar ho jaata hai. Ladki ke strict papa ne uski shaadi Punjab mein pakki kar di hai, toh ladka wahan pahunch kar family ko manaane ki koshish karta hai, bhaag ke shaadi nahi karna chahta."},
+    {t:"Rangeela",y:1995,s:"Mumbai ki ek chawl ki ladki film star banne ke sapne dekhti hai aur har jagah naachti rehti hai. Use bada break mil jaata hai, aur ab woh apne tapori bachpan ke dost aur ek famous hero ke beech phans jaati hai."},
+    {t:"Border",y:1997,s:"1971 ki jung mein Rajasthan ke registaan mein ek chhoti si Indian army company ek post pe tainaat hai. Unhe poori raat Pakistan ki ek poori tank regiment ko rokna hai, jab tak subah air support na aa jaaye."},
+    {t:"Satya",y:1998,s:"Ek chup chaap ladka Mumbai aata hai, na parivaar na koi ateet. Jail mein ek ladaai ke baad uski dosti ek gangster se hoti hai, woh underworld mein upar chadhta hai, aur ek singer se pyaar karta hai jise uski asli zindagi ka kuch pata nahi."},
+    {t:"Kuch Kuch Hota Hai",y:1998,s:"Ek maa marne se pehle apni beti ke liye chitthiyan chhod jaati hai, har birthday pe ek kholni hai. Aathve birthday pe beti ko pata chalta hai ki use apne papa ko unki college waali tomboy best friend se dobara milaana hai."},
+    {t:"Kaho Naa... Pyaar Hai",y:2000,s:"Ek young singer ek murder dekh leta hai aur qaatil use maar dete hain. Uski girlfriend gham mein New Zealand jaati hai, jahan use ek aadmi milta hai jo bilkul uske jaisa dikhta hai."},
+    {t:"Hera Pheri",y:2000,s:"Do kangaal ladke aur unka karze mein dooba makaan maalik ek tooti phooti building mein rehte hain. Ek kidnapping ki ransom waali galat call aa jaati hai, aur teeno ko ameer banne ka idea milta hai, jo bahut bura ulta padta hai."},
+    {t:"Lagaan",y:2001,s:"1890s mein central India ke ek gaon mein sookha pada hai aur kisaan angrezon ka tax nahi bhar sakte. Gaon ka ek ladka ek ghamandi angrez officer ki shart maan leta hai: cricket match jeeto, toh teen saal tak tax maaf."},
+    {t:"Dil Chahta Hai",y:2001,s:"College ke teen jigri dost ek yaadgaar Goa trip pe jaate hain. Uske baad zindagi alag ho jaati hai: ek ko apne se badi divorced aurat se pyaar ho jaata hai, ek ko Australia mein apni partner milti hai, aur ek pyaar ko kabhi serious leta hi nahi."},
+    {t:"Kabhi Khushi Kabhie Gham",y:2001,s:"Ek ameer industrialist apne god liye bete ko ghar se nikaal deta hai, kyunki usne Chandni Chowk ki ek ladki se shaadi kar li. Dus saal baad chhota beta London jaata hai, bhai ko wapas ghar laane."},
+    {t:"Munna Bhai M.B.B.S.",y:2003,s:"Mumbai ka ek dil waala gunda apne maa baap ke saamne doctor hone ka natak kar raha hai. Sach saamne aata hai toh woh apne loyal chele ke saath zabardasti medical college mein ghus jaata hai aur logon ka ilaaj jaadu ki jhappi se karta hai."},
+    {t:"Koi... Mil Gaya",y:2003,s:"Ek ladka jiska dimaag bachche jaisa hai, ek alien se dosti karta hai jo galti se Earth pe reh gaya. Alien use special powers deta hai, aur woh basketball match aur apni pasand ki ladki dono jeet leta hai."},
+    {t:"Main Hoon Na",y:2004,s:"Ek army major undercover student ban ke Darjeeling ke ek college mein jaata hai, taaki ek general ki beti ki hifaazat kar sake. Saath hi woh chupke se apne us sautele bhai ko dhoondh raha hai jisse woh kabhi mila nahi."},
+    {t:"Swades",y:2004,s:"Ek NASA scientist India aata hai us aurat ko wapas le jaane jisne use paala tha. Uske gaon mein logon ki mushkilein dekh kar woh khud gaon ke liye bijli banane ka faisla karta hai."},
+    {t:"Veer-Zaara",y:2004,s:"Ek Indian Air Force officer aur ek Pakistani ladki ko pyaar ho jaata hai, par officer ko jhoothe case mein Pakistan ki jail mein daal diya jaata hai aur woh 22 saal chup rehta hai. Ek young Pakistani lawyer uska case uthaati hai aur poori kahani saamne aati hai."},
+    {t:"Black",y:2005,s:"Ek ladki jo na dekh sakti hai na sun sakti hai, apni andheri duniya mein band hai, jab tak ek ajeeb, sharaabi teacher nahi aata. Saalon baad jab teacher Alzheimer's mein sab bhoolne lagta hai, toh woh uski teacher ban jaati hai."}
+  ],
+  new: [
+    {t:"Rang De Basanti",y:2006,s:"Ek British ladki Delhi aati hai azaadi ke krantikaariyon pe film banane, aur kuch masti khor college dosto ko cast karti hai. Jab unka ek pilot dost crash mein mar jaata hai aur ilzaam usi pe daal diya jaata hai, toh yeh dost system ke khilaaf ek bada kadam uthaate hain."},
+    {t:"Chak De! India",y:2007,s:"Pakistan ke khilaaf ek penalty miss karne ke baad ek hockey player ko gaddaar keh diya jaata hai. Saalon baad woh India ki women's hockey team ka coach banta hai, har state ki ladkiyon ko ek karta hai, aur unhe world cup tak le jaata hai."},
+    {t:"Taare Zameen Par",y:2007,s:"Ek aath saal ke bachche ko padhne likhne mein bahut dikkat hai, toh saza ke taur pe use boarding school bhej diya jaata hai. Ek naya art teacher samajh jaata hai ki bachche ko dyslexia hai, aur uski painting ki kala dhoondh nikaalta hai."},
+    {t:"Jab We Met",y:2007,s:"Ek dukhi businessman bina kisi plan ke train mein chadh jaata hai aur use ek bak bak karne waali bubbly Punjabi ladki milti hai. Woh apne boyfriend se shaadi karne ghar se bhaag jaati hai, aur dono ki zindagi ulti seedhi ho jaati hai."},
+    {t:"Om Shanti Om",y:2007,s:"70s ke Bollywood mein ek junior artist us heroine ko bachaate hue aag mein mar jaata hai jise woh dil se chahta tha. Woh ek superstar ke bete ke roop mein dobara janam leta hai aur uske qaatil ko expose karne nikalta hai."},
+    {t:"Ghajini",y:2008,s:"Ek aadmi har 15 minute mein sab kuch bhool jaata hai. Woh tattoos, notes aur photos ki madad se us aadmi ko dhoondhta hai jisne uski girlfriend ko maara tha."},
+    {t:"3 Idiots",y:2009,s:"Do dost apne college ke ek purane dost ko dhoondhne road trip pe nikalte hain. Flashback mein yaad aata hai ki kaise usne engineering college ke strict director ko challenge kiya aur sikhaaya ki marks ke peeche nahi, kaabiliyat ke peeche bhaago."},
+    {t:"Vicky Donor",y:2012,s:"Delhi ka ek berozgaar ladka ek ajeeb fertility doctor ke kehne pe donor ban jaata hai. Secret donation se paisa toh aata hai, par jab use pyaar hota hai aur shaadi hoti hai, tab gadbad shuru hoti hai."},
+    {t:"Kahaani",y:2012,s:"Ek pregnant aurat Durga Puja ke time Kolkata aati hai apne laapata pati ko dhoondhne. Ek local police officer ki madad se woh jhooth ka poora jaal kholti hai, aur kuch bhi waisa nahi hai jaisa dikhta hai."},
+    {t:"The Lunchbox",y:2013,s:"Mumbai ke dabba system ki ek rare galti se ek housewife ka khaana ek akele, retire hone waale widower ke paas pahunch jaata hai. Dono dabbe mein chitthiyan bhejne lagte hain."},
+    {t:"Queen",y:2014,s:"Delhi ki ek shy ladki ko shaadi se ek din pehle uska fiance chhod deta hai. Woh akele hi honeymoon pe Paris aur Amsterdam chali jaati hai, aur wahan khud ko dhoondh leti hai."},
+    {t:"PK",y:2014,s:"Ek alien Rajasthan ke registaan mein utarta hai aur uske spaceship ko bulaane waala remote chori ho jaata hai. Use dhoondhte hue woh apne bhole andaaz mein dharm ke rivaazon aur babaon pe sawaal uthaata hai."},
+    {t:"Bajrangi Bhaijaan",y:2015,s:"Ek pakka Hanuman bhakt ek chhoti si bachchi se milta hai jo bol nahi sakti aur apni maa se bichhad gayi hai. Jab pata chalta hai ki woh Pakistan se hai, toh woh khud border paar karke use ghar chhodne nikal padta hai."},
+    {t:"Piku",y:2015,s:"Delhi ki ek independent architect apne chidchide papa ke saath rehti hai, jinka poora dhyaan apne pet aur digestion pe hai. Dono ek road trip pe Kolkata jaate hain, aur gaadi chalaata hai ek pareshaan taxi company ka maalik."},
+    {t:"Dangal",y:2016,s:"Haryana ka ek purana pehelwaan India ke liye gold medal ka sapna dekhta hai, par uska koi beta nahi. Woh gaon ke taanon ke bawajood apni betiyon ko kushti sikhaata hai, aur woh international level tak pahunchti hain."},
+    {t:"Andhadhun",y:2018,s:"Ek piano player andha hone ka natak karta hai taaki uska music better ho. Ek purane actor ke ghar woh ek murder dekh leta hai, aur ab use natak chalu rakhna padta hai jab sab kuch haath se nikalne lagta hai."},
+    {t:"Stree",y:2018,s:"Ek chhote shehar mein saalana tyohaar ke dauraan raat ko ek aurat ki aatma ghoomti hai aur mardon ko utha le jaati hai, peeche sirf unke kapde reh jaate hain. Ek ladies tailor aur uske dost is raaz ko suljhaane nikalte hain."},
+    {t:"Badhaai Ho",y:2018,s:"Ek ladke ko bahut sharam aati hai jab pata chalta hai ki uski adhed umar ki maa phir se pregnant hai. Ab family ko rishtedaaron ki baatein aur girlfriend ki posh family, dono ko jhelna hai."},
+    {t:"Gully Boy",y:2019,s:"Mumbai ki ek basti ka ladka chupke chupke kavita likhta hai. Use street rap ka pata chalta hai, ek experienced rapper ke saath judta hai, aur music ke zariye apni duniya se bahar nikalne ka sapna dekhta hai."},
+    {t:"12th Fail",y:2023,s:"Chambal ke ek gaon ka ladka nakal pe sakhti ki wajah se 12th mein fail ho jaata hai. Lagbhag khaali haath Delhi aakar woh chhote mote kaam karta hai aur civil services exam ki taiyaari karta hai."},
+    {t:"Laapataa Ladies",y:2024,s:"Lambe ghoonghat waali do nayi dulhanein ek bheed bhari train mein badal jaati hain. Ek dulha galat dulhan ghar le aata hai, aur dono auraton ko anjaan jagah pe apna raasta khud dhoondhna padta hai."}
+  ]
+};
+const ERA_NAME = {old:"Purana",mid:"Beech Ka",new:"Naya"};
+const DURATION = 60, R = 52, C = 2*Math.PI*R;
+const COLORS = ["#FF4F86","#FFC23C","#2EC4A0","#8E6CFF","#4FB3FF"];
+const $ = id => document.getElementById(id);
+
+let active = new Set(["old","mid","new"]);
+let used = new Set(), current = null, covered = false;
+let timeLeft = DURATION, ticker = null, endAt = 0, running = false, lastBeep = null;
+
+/* bunting flags */
+(function(){
+  let g = "";
+  for(let i=0;i<14;i++){
+    const x = 10 + i*42, t = (x/600), y = 4 + 26*4*t*(1-t)*.92;
+    g += `<path d="M${x} ${y} l18 0 l-9 16z" fill="${COLORS[i%COLORS.length]}"/>`;
+  }
+  $("flags").innerHTML = g;
+})();
+
+function confetti(n){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const box = $("confetti");
+  for(let i=0;i<n;i++){
+    const p = document.createElement("i");
+    p.style.left = Math.random()*100+"vw";
+    p.style.background = COLORS[i%COLORS.length];
+    p.style.animationDuration = (1.8+Math.random()*1.6)+"s";
+    p.style.animationDelay = (Math.random()*.4)+"s";
+    p.style.transform = `rotate(${Math.random()*360}deg)`;
+    box.appendChild(p);
+    setTimeout(()=>p.remove(),4200);
+  }
+}
+function show(id){ ["intro","play"].forEach(s=>$(s).hidden = s!==id); window.scrollTo(0,0); }
+
+$("startBtn").onclick=()=>{ show("play"); confetti(70); nextMovie(); };
+$("endQuiz").onclick=()=>{ stopTimer(); used.clear(); current=null; show("intro"); };
+
+document.querySelectorAll(".era").forEach(b=>{
+  b.onclick=()=>{
+    const e = b.dataset.era;
+    if(active.has(e)){
+      if(active.size===1){ $("eraNote").textContent = "Kam se kam ek era on rakhiye."; return; }
+      active.delete(e);
+    } else active.add(e);
+    b.setAttribute("aria-pressed", active.has(e));
+    $("eraNote").textContent = current && !active.has(current.k) ? "Agli movie se naya era lagu hoga." : "";
+  };
+});
+
+function pool(){
+  return [...active].flatMap(k=>MOVIES[k].map(m=>({...m,k})));
+}
+function nextMovie(){
+  let options = pool().filter(m=>!used.has(m.t));
+  if(!options.length){ pool().forEach(m=>used.delete(m.t)); options = pool(); }
+  current = options[Math.floor(Math.random()*options.length)];
+  used.add(current.t);
+  resetTimer();
+  $("eraNote").textContent = "";
+  $("storyText").textContent = current.s;
+  $("ansTitle").textContent = current.t;
+  $("ansMeta").textContent = current.y + " · " + ERA_NAME[current.k];
+  window.scrollTo(0,0);
+}
+$("nextQ").onclick=()=>{ nextMovie(); confetti(25); };
+(function(){
+  const btn=$("coverBtn"), box=$("answerBox");
+  const reveal=on=>{box.classList.toggle("covered",!on);btn.textContent=on?"Showing":"Hold to show";};
+  btn.addEventListener("pointerdown",e=>{e.preventDefault();try{btn.setPointerCapture(e.pointerId);}catch(_){} reveal(true);});
+  ["pointerup","pointercancel","lostpointercapture"].forEach(ev=>btn.addEventListener(ev,()=>reveal(false)));
+  btn.addEventListener("contextmenu",e=>e.preventDefault());
+  btn.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();reveal(true);}});
+  btn.addEventListener("keyup",e=>{if(e.key===" "||e.key==="Enter")reveal(false);});
+  btn.addEventListener("blur",()=>reveal(false));
+})();
+
+function paintTimer(){
+  $("num").textContent = Math.ceil(timeLeft);
+  $("bar").style.strokeDasharray = C;
+  $("bar").style.strokeDashoffset = C*(1-timeLeft/DURATION);
+  $("timer").classList.toggle("urgent", timeLeft<=10 && timeLeft>0);
+}
+function startTimer(){
+  if(timeLeft<=0) timeLeft = DURATION;
+  running = true; $("timerBtn").textContent = "Pause";
+  endAt = performance.now() + timeLeft*1000;
+  ensureAudio();
+  ticker = setInterval(()=>{
+    timeLeft = Math.max(0,(endAt-performance.now())/1000);
+    const n = Math.ceil(timeLeft);
+    if(n<=10 && n>0 && n!==lastBeep){ lastBeep=n; beep(880,.08); }
+    paintTimer();
+    if(timeLeft<=0){ stopTimer(); tada(); $("timerBtn").textContent="Time's up"; }
+  },100);
+}
+function stopTimer(){ clearInterval(ticker); ticker=null; running=false; lastBeep=null; if(timeLeft>0) $("timerBtn").textContent = timeLeft<DURATION ? "Resume" : "Start timer"; }
+function resetTimer(){ stopTimer(); timeLeft = DURATION; $("timerBtn").textContent="Start timer"; paintTimer(); }
+$("timerBtn").onclick=()=>{ running ? stopTimer() : startTimer(); };
+$("resetBtn").onclick=resetTimer;
+
+let ac = null;
+function ensureAudio(){ try{ if(!ac) ac = new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==="suspended") ac.resume(); }catch(e){} }
+function beep(freq,dur,delay=0){
+  if(!ac) return;
+  try{
+    const t = ac.currentTime+delay;
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.frequency.value = freq; o.type = "triangle";
+    g.gain.setValueAtTime(.25, t);
+    g.gain.exponentialRampToValueAtTime(.001, t+dur);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t+dur);
+  }catch(e){}
+}
+function tada(){ beep(523,.18,0); beep(659,.18,.15); beep(784,.18,.3); beep(1047,.5,.45); }
+paintTimer();
+</script>
+</body>
+</html>

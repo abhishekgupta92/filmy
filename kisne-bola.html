@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Savi's Party: Yeh Kisne Bola?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="theme.js"></script>
+<style>
+:root{
+  --bg:#1B1035; --bg2:#2A1650; --ink:#FFF4E0; --muted:#CDBDE8; --card:#FFF4E0; --card-ink:#2A1035;
+  --gold:#FFC23C; --pink:#FF4F9A; --teal:#2ED3C1; --line:#4B2F7A;
+  --display:"Rozha One",Georgia,serif; --body:"Mukta",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]) h1{color:var(--pink);text-shadow:3px 3px 0 var(--gold)}
+  :root:not([data-theme="dark"]){ --bg:#FFF1E2; --bg2:#FFE0C2; --ink:#3A1640; --muted:#7A5A6E; --card:#FFFFFF; --card-ink:#3A1640; --line:#F2C9A8; }
+}
+:root[data-theme="light"] h1{color:var(--pink);text-shadow:3px 3px 0 var(--gold)}
+:root[data-theme="light"]{ --bg:#FFF1E2; --bg2:#FFE0C2; --ink:#3A1640; --muted:#7A5A6E; --card:#FFFFFF; --card-ink:#3A1640; --line:#F2C9A8; }
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);background-image:radial-gradient(circle at 50% -10%,var(--bg2),transparent 60%);color:var(--ink);font-family:var(--body);font-size:18px;overflow-x:hidden}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50;width:100%;height:100%}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-direction:column;gap:16px;align-items:center}
+header{text-align:center}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,8vw,3.6rem);line-height:1;margin:0;color:var(--gold);text-shadow:3px 3px 0 var(--pink)}
+.sub{color:var(--muted);margin-top:6px}
+.spot{position:relative;width:100%;background:var(--card);color:var(--card-ink);border-radius:26px;padding:34px 22px 26px;text-align:center;min-height:320px;display:flex;flex-direction:column;justify-content:center;gap:12px;box-shadow:0 0 0 6px var(--gold),0 18px 40px rgba(0,0,0,.35)}
+.spot::before{content:"";position:absolute;left:50%;top:-60px;width:220px;height:120px;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 100%,rgba(255,194,60,.35),transparent 70%);pointer-events:none}
+.count{position:absolute;top:12px;left:18px;font-size:.9rem;font-weight:600;opacity:.6}
+.film{position:absolute;top:12px;right:18px;font-size:.9rem;font-weight:600;color:var(--pink);opacity:0;transition:opacity .3s}
+.film.on{opacity:1}
+.quote{font-family:var(--display);font-size:clamp(1.7rem,6vw,2.8rem);line-height:1.15;margin:0}
+.quote::before{content:"“";color:var(--pink)}.quote::after{content:"”";color:var(--pink)}
+.ask{font-weight:600;opacity:.45}
+.who{display:none;flex-direction:column;align-items:center;gap:2px}
+.who.on{display:flex;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.who .char{font-family:var(--display);font-size:clamp(1.6rem,6vw,2.4rem);color:var(--pink);line-height:1.1}
+.who .actor{font-weight:600;color:var(--card-ink);opacity:.75}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+button{font:800 1.05rem var(--body);border:0;border-radius:999px;padding:12px 22px;min-height:48px;cursor:pointer;transition:transform .1s}
+button:active{transform:scale(.95)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button:disabled{opacity:.4;cursor:default}
+.primary{background:var(--gold);color:#2A1035;box-shadow:0 5px 0 #C98A00}
+.secondary{background:var(--pink);color:#fff;box-shadow:0 5px 0 #B3246A}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.tip{color:var(--muted);font-size:.95rem;text-align:center;max-width:48ch;margin:0}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<main class="wrap">
+  <header>
+    <h1>Yeh Kisne Bola?</h1>
+    <div class="sub">Savi's first birthday: name the character who said it</div>
+  </header>
+  <section class="spot" aria-live="polite">
+    <div class="count" id="count"></div>
+    <div class="film" id="film"></div>
+    <p class="quote" id="quote"></p>
+    <div class="ask" id="ask">Kaun tha? Character ka naam batao!</div>
+    <div class="who" id="who"><div class="char" id="char"></div><div class="actor" id="actor"></div></div>
+  </section>
+  <div class="controls">
+    <button class="ghost" id="backBtn">Back</button>
+    <button class="secondary" id="hintBtn">Film hint</button>
+    <button class="primary" id="revealBtn">Kisne bola?</button>
+    <button class="ghost" id="nextBtn">Skip</button>
+  </div>
+  <p class="tip">Full points for the character's name, half for the actor. Space reveals, arrow keys move, H gives the film.</p>
+</main>
+<script>
+const Q = [
+["Kitne aadmi the?","Gabbar Singh","Amjad Khan","Sholay",1975],
+["Itna sannata kyun hai bhai?","Rahim Chacha","A.K. Hangal","Sholay",1975],
+["Hum angrezon ke zamaane ke jailer hain!","The Jailer","Asrani","Sholay",1975],
+["Sardar, maine aapka namak khaya hai.","Kaalia","Viju Khote","Sholay",1975],
+["Basanti, in kutton ke saamne mat naachna!","Veeru","Dharmendra","Sholay",1975],
+["Mere paas maa hai.","Ravi","Shashi Kapoor","Deewaar",1975],
+["Mogambo khush hua!","Mogambo","Amrish Puri","Mr. India",1987],
+["Ja Simran ja, jee le apni zindagi.","Baldev Singh","Amrish Puri","Dilwale Dulhania Le Jayenge",1995],
+["Babumoshai, zindagi badi honi chahiye, lambi nahi.","Anand","Rajesh Khanna","Anand",1971],
+["Pushpa, I hate tears!","Anand Babu","Rajesh Khanna","Amar Prem",1972],
+["Rishte mein toh hum tumhare baap lagte hain, naam hai Shahenshah!","Shahenshah (Vijay)","Amitabh Bachchan","Shahenshah",1988],
+["Don ko pakadna mushkil hi nahi, namumkin hai!","Don","Amitabh Bachchan","Don",1978],
+["Moonchhen hon toh Nathulal ji jaisi, varna na hon.","Vicky Kapoor","Amitabh Bachchan","Sharaabi",1984],
+["I can talk English, I can walk English…","Arjun Singh","Amitabh Bachchan","Namak Halaal",1982],
+["Prem naam hai mera, Prem Chopra!","Prem","Prem Chopra","Bobby",1973],
+["Crime Master Gogo naam hai mera, aankhen nikaal ke gotiyan khelta hoon!","Crime Master Gogo","Shakti Kapoor","Andaz Apna Apna",1994],
+["Teja main hoon, mark idhar hai!","Teja","Paresh Rawal","Andaz Apna Apna",1994],
+["Utha le re baba, utha le!","Baburao Ganpatrao Apte","Paresh Rawal","Hera Pheri",2000],
+["Tareekh pe tareekh, tareekh pe tareekh!","Govind","Sunny Deol","Damini",1993],
+["Kabhi kabhi kuch jeetne ke liye kuch haarna padta hai…","Ajay Sharma (Vicky)","Shah Rukh Khan","Baazigar",1993],
+["Kuch kuch hota hai, Anjali, tum nahi samjhogi.","Rahul","Shah Rukh Khan","Kuch Kuch Hota Hai",1998],
+["Sattar minute hai tumhare paas.","Kabir Khan","Shah Rukh Khan","Chak De! India",2007],
+["Ek chutki sindoor ki keemat tum kya jaano, Ramesh babu!","Shanti Priya","Deepika Padukone","Om Shanti Om",2007],
+["Picture abhi baaki hai, mere dost!","Om Prakash Makhija","Shah Rukh Khan","Om Shanti Om",2007],
+["Don't underestimate the power of a common man!","Rahul","Shah Rukh Khan","Chennai Express",2013],
+["Main apni favourite hoon!","Geet","Kareena Kapoor","Jab We Met",2007],
+["Tension lene ka nahi, sirf dene ka!","Munna Bhai","Sanjay Dutt","Munna Bhai M.B.B.S.",2003],
+["Gooood morning, Mumbaaai!","Jhanvi (the RJ)","Vidya Balan","Lage Raho Munna Bhai",2006],
+["All is well!","Rancho","Aamir Khan","3 Idiots",2009],
+["Mhaari chhoriyan chhoron se kam hai ke?","Mahavir Singh Phogat","Aamir Khan","Dangal",2016],
+["Thappad se darr nahi lagta sahab, pyaar se lagta hai.","Rajjo","Sonakshi Sinha","Dabangg",2010],
+["Ek baar jo maine commitment kar di, uske baad toh main khud ki bhi nahi sunta!","Radhe","Salman Khan","Wanted",2009],
+["Aata majhi satakli!","Bajirao Singham","Ajay Devgn","Singham",2011],
+["Beta, tumse na ho payega.","Ramadhir Singh","Tigmanshu Dhulia","Gangs of Wasseypur",2012],
+["Main udna chahta hoon, daudna chahta hoon, girna bhi chahta hoon… bas rukna nahi chahta.","Bunny","Ranbir Kapoor","Yeh Jawaani Hai Deewani",2013],
+["How's the josh?","Major Vihaan Shergill","Vicky Kaushal","Uri: The Surgical Strike",2019],
+["Apna time aayega!","Murad","Ranveer Singh","Gully Boy",2019],
+["Pushpa naam sunke flower samjhe kya? Fire hai main!","Pushpa Raj","Allu Arjun","Pushpa: The Rise",2021],
+["Mard ko dard nahi hota.","Raju Singh","Amitabh Bachchan","Mard",1985],
+["Hum jahan khade ho jaate hain, line wahin se shuru hoti hai.","Kallu (Kaalia)","Amitabh Bachchan","Kaalia",1981],
+["Dosti ka ek usool hai madam: no sorry, no thank you.","Prem","Salman Khan","Maine Pyar Kiya",1989],
+["Jaadu ki jhappi!","Munna Bhai","Sanjay Dutt","Munna Bhai M.B.B.S.",2003],
+["Mujhe states ke naam na sunai dete hain, na dikhai dete hain. Sirf ek mulk ka naam: I-N-D-I-A!","Kabir Khan","Shah Rukh Khan","Chak De! India",2007],
+["Jo darr gaya, samjho mar gaya!","Gabbar Singh","Amjad Khan","Sholay",1975],
+["Parampara. Pratishtha. Anushasan.","Narayan Shankar","Amitabh Bachchan","Mohabbatein",2000]
+];
+const $ = id => document.getElementById(id);
+let order=[], pos=0, shown=false;
+function shuffle(){ order=Q.map((_,i)=>i); for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];} pos=0; render(); }
+function render(){
+  const q=Q[order[pos]]; shown=false;
+  $("count").textContent=`${pos+1} of ${order.length}`;
+  $("quote").textContent=q[0];
+  $("film").textContent=`${q[3]} (${q[4]})`; $("film").classList.remove("on");
+  $("char").textContent=q[1]; $("actor").textContent="played by "+q[2];
+  $("who").classList.remove("on"); $("ask").style.display="";
+  $("revealBtn").textContent="Kisne bola?"; $("hintBtn").disabled=false; $("backBtn").disabled=pos===0;
+}
+function reveal(){ if(shown){ next(); return; } shown=true; $("who").classList.add("on"); $("ask").style.display="none"; $("film").classList.add("on"); $("revealBtn").textContent="Next"; $("hintBtn").disabled=true; burst(90); }
+function next(){ if(pos<order.length-1){pos++;render();} else shuffle(); }
+function back(){ if(pos>0){pos--;render();} }
+$("revealBtn").onclick=reveal; $("nextBtn").onclick=next; $("backBtn").onclick=back;
+$("hintBtn").onclick=()=>$("film").classList.add("on");
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="BUTTON"&&(e.key===" "||e.key==="Enter"))return;
+  if(e.key===" "||e.key==="Enter"){e.preventDefault();reveal();}
+  else if(e.key==="ArrowRight")next(); else if(e.key==="ArrowLeft")back();
+  else if(e.key.toLowerCase()==="h")$("film").classList.add("on");
+});
+const cv=$("confetti"),cx=cv.getContext("2d");let bits=[],raf=null;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;} addEventListener("resize",size); size();
+function burst(n){ if(reduce)return; const d=devicePixelRatio,C=["#FFC23C","#FF4F9A","#2ED3C1","#FFF4E0","#A78BFA"];
+  for(let i=0;i<n;i++)bits.push({x:cv.width/2,y:cv.height*.4,vx:(Math.random()-.5)*20*d,vy:(-Math.random()*14-5)*d,s:(5+Math.random()*6)*d,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:C[i%C.length]});
+  if(!raf)tick(); }
+function tick(){ cx.clearRect(0,0,cv.width,cv.height); bits.forEach(b=>{b.vy+=.4*devicePixelRatio;b.vx*=.985;b.x+=b.vx;b.y+=b.vy;b.r+=b.vr;cx.save();cx.translate(b.x,b.y);cx.rotate(b.r);cx.fillStyle=b.c;cx.fillRect(-b.s/2,-b.s/4,b.s,b.s/2);cx.restore();});
+  bits=bits.filter(b=>b.y<cv.height+40); raf=bits.length?requestAnimationFrame(tick):(cx.clearRect(0,0,cv.width,cv.height),null); }
+shuffle();
+</script>
+</body>
+</html>
